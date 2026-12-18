@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — Kairo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'priority-high': '#DC2626',
+        'priority-medium': '#D97706',
+        'priority-low': '#2563EB',
+        'status-done': '#16A34A',
+        'light-background': '#F7F8FA',
+        'light-on-background': '#111827',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111827',
+        'light-surface-subtle': '#F3F4F6',
+        'light-on-surface-subtle': '#374151',
+        'light-on-surface-muted': '#6B7280',
+        'light-border': '#E5E7EB',
+        'light-primary': '#4F46E5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#4338CA',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#3730A3',
+        'light-danger': '#DC2626',
+        'light-on-danger': '#FFFFFF',
+        'light-danger-container': '#FEF2F2',
+        'light-on-danger-container': '#B91C1C',
+        'light-warning-container': '#FFFBEB',
+        'light-on-warning-container': '#B45309',
+        'light-info-container': '#EFF6FF',
+        'light-on-info-container': '#1D4ED8',
+        'light-success-container': '#F0FDF4',
+        'light-on-success-container': '#15803D',
+        'light-neutral-container': '#F3F4F6',
+        'light-on-neutral-container': '#4B5563',
+        'dark-background': '#0B0F17',
+        'dark-on-background': '#F9FAFB',
+        'dark-surface': '#111827',
+        'dark-on-surface': '#F9FAFB',
+        'dark-surface-subtle': '#1F2937',
+        'dark-on-surface-subtle': '#E5E7EB',
+        'dark-on-surface-muted': '#9CA3AF',
+        'dark-border': '#1F2937',
+        'dark-primary': '#4F46E5',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-hover': '#6366F1',
+        'dark-primary-container': '#1E1B4B',
+        'dark-on-primary-container': '#C7D2FE',
+        'dark-danger': '#DC2626',
+        'dark-on-danger': '#FFFFFF',
+        'dark-danger-container': '#450A0A',
+        'dark-on-danger-container': '#FCA5A5',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FCD34D',
+        'dark-info-container': '#172554',
+        'dark-on-info-container': '#93C5FD',
+        'dark-success-container': '#052E16',
+        'dark-on-success-container': '#86EFAC',
+        'dark-neutral-container': '#1F2937',
+        'dark-on-neutral-container': '#D1D5DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col items-center justify-center p-md sm:p-lg bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Theme Toggle -->
+    <div class="w-full max-w-md flex justify-end mb-md">
+      <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle dark mode" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-on-surface-subtle dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+        <span class="material-symbols-outlined" aria-hidden="true">contrast</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Theme</span>
+      </button>
+    </div>
+
+    <!-- Centered Auth Card -->
+    <main class="w-full max-w-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg shadow-sm p-lg sm:p-xl">
+      <!-- Logo & Header -->
+      <header class="flex flex-col items-center text-center gap-sm mb-lg">
+        <div class="w-10 h-10 rounded-md bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">check_box</span>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Create your account</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">
+            Start organizing your team’s tasks and reminders in minutes.
+          </p>
+        </div>
+      </header>
+
+      <form id="register-form" class="flex flex-col gap-md" novalidate onsubmit="handleRegister(event)">
+        <!-- Photo Upload -->
+        <div class="flex items-center gap-md">
+          <label for="reg-photo" class="relative w-14 h-14 rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle border border-dashed border-light-border dark:border-dark-border flex items-center justify-center cursor-pointer hover:border-light-primary dark:hover:border-dark-primary-hover transition-colors overflow-hidden shrink-0">
+            <img id="reg-photo-preview" src alt="Profile preview" class="hidden w-full h-full object-cover">
+            <span id="reg-photo-icon" class="material-symbols-outlined text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true">add_a_photo</span>
+            <input id="reg-photo" type="file" accept="image/*" class="sr-only" onchange="previewRegPhoto(event)">
+          </label>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Profile Photo</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Optional circular avatar</span>
+          </div>
+        </div>
+
+        <!-- Name* -->
+        <div class="flex flex-col gap-xs">
+          <label for="reg-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+            Name <span class="text-priority-high" aria-hidden="true">*</span>
+          </label>
+          <input id="reg-name" type="text" required placeholder="Elena Lin" class="w-full px-sm py-sm bg-light-surface dark:bg-dark-background border border-light-border dark:border-dark-border rounded text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+          <p id="reg-name-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-danger-container dark:text-dark-on-danger-container">Please enter your full name.</p>
+        </div>
+
+        <!-- Email* -->
+        <div class="flex flex-col gap-xs">
+          <label for="reg-email" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+            Email <span class="text-priority-high" aria-hidden="true">*</span>
+          </label>
+          <input id="reg-email" type="email" required placeholder="elena@kairo.app" class="w-full px-sm py-sm bg-light-surface dark:bg-dark-background border border-light-border dark:border-dark-border rounded text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+          <p id="reg-email-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-danger-container dark:text-dark-on-danger-container">Enter a valid work email address.</p>
+        </div>
+
+        <!-- Phone -->
+        <div class="flex flex-col gap-xs">
+          <label for="reg-phone" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Phone</label>
+          <input id="reg-phone" type="tel" placeholder="+1 (415) 555-0192" class="w-full px-sm py-sm bg-light-surface dark:bg-dark-background border border-light-border dark:border-dark-border rounded text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+        </div>
+
+        <!-- Password* with Show/Hide toggle -->
+        <div class="flex flex-col gap-xs">
+          <label for="reg-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+            Password <span class="text-priority-high" aria-hidden="true">*</span>
+          </label>
+          <div class="relative">
+            <input id="reg-password" type="password" required minlength="8" placeholder="At least 8 characters" class="w-full pl-sm pr-xl py-sm bg-light-surface dark:bg-dark-background border border-light-border dark:border-dark-border rounded text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+            <button type="button" onclick="togglePwd(&#39;reg-password&#39;, &#39;reg-pwd-icon&#39;)" aria-label="Toggle password visibility" class="absolute right-sm top-1/2 -translate-y-1/2 text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface">
+              <span id="reg-pwd-icon" class="material-symbols-outlined" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <p id="reg-password-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-danger-container dark:text-dark-on-danger-container">Password must be at least 8 characters.</p>
+        </div>
+
+        <!-- Full-width Submit -->
+        <button id="reg-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-xs w-full inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+          <span id="reg-submit-label" data-design-text-token="label-lg" class="font-label text-label-lg">Create Account</span>
+        </button>
+      </form>
+
+      <footer class="mt-lg pt-md border-t border-light-border dark:border-dark-border text-center">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          Already have an account?
+          <a href="../login/Login.html" class="font-label text-label-md text-light-primary dark:text-dark-on-primary-container hover:underline">Log in</a>
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function previewRegPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('reg-photo-preview');
+        const icon = document.getElementById('reg-photo-icon');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        icon.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+    function togglePwd(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      const isPwd = input.type === 'password';
+      input.type = isPwd ? 'text' : 'password';
+      icon.textContent = isPwd ? 'visibility_off' : 'visibility';
+    }
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name');
+      const email = document.getElementById('reg-email');
+      const pwd = document.getElementById('reg-password');
+      let valid = true;
+      document.getElementById('reg-name-error').hidden = !!name.value.trim();
+      if (!name.value.trim()) valid = false;
+      const emailOk = email.value.includes('@') && email.value.includes('.');
+      document.getElementById('reg-email-error').hidden = emailOk;
+      if (!emailOk) valid = false;
+      const pwdOk = pwd.value.length >= 8;
+      document.getElementById('reg-password-error').hidden = pwdOk;
+      if (!pwdOk) valid = false;
+      if (valid) {
+        const btn = document.getElementById('reg-submit');
+        btn.disabled = true;
+        btn.classList.add('opacity-70');
+        document.getElementById('reg-submit-label').textContent = 'Creating account...';
+      }
+    }
+  </script>
+
+
+</body></html>
