@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowLeft, CheckSquare, MailCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -13,6 +15,17 @@ import { ThemeToggle } from "../_components/theme-toggle";
 import { OtpInput } from "./_components/otp-input";
 
 export default function VerifyOtpPage() {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const payload = {
+      otp: String(formData.get("otp") ?? ""),
+    };
+
+    // TODO: Call verify OTP API with payload
+    console.log("Verify OTP submit:", payload);
+  }
+
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-8 sm:p-6 bg-background text-foreground">
       {/* Theme Toggle */}
@@ -45,7 +58,7 @@ export default function VerifyOtpPage() {
         </CardHeader>
 
         <CardContent>
-          <form className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <OtpInput />
 
             <Button

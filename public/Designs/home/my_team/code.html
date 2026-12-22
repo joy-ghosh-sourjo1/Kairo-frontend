@@ -1,0 +1,937 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Team — Kairo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'priority-high': '#DC2626',
+        'priority-medium': '#D97706',
+        'priority-low': '#2563EB',
+        'status-done': '#16A34A',
+        'light-background': '#F7F8FA',
+        'light-on-background': '#111827',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111827',
+        'light-surface-subtle': '#F3F4F6',
+        'light-on-surface-subtle': '#374151',
+        'light-on-surface-muted': '#6B7280',
+        'light-border': '#E5E7EB',
+        'light-primary': '#4F46E5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#4338CA',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#3730A3',
+        'light-danger': '#DC2626',
+        'light-on-danger': '#FFFFFF',
+        'light-danger-container': '#FEF2F2',
+        'light-on-danger-container': '#B91C1C',
+        'light-warning-container': '#FFFBEB',
+        'light-on-warning-container': '#B45309',
+        'light-info-container': '#EFF6FF',
+        'light-on-info-container': '#1D4ED8',
+        'light-success-container': '#F0FDF4',
+        'light-on-success-container': '#15803D',
+        'light-neutral-container': '#F3F4F6',
+        'light-on-neutral-container': '#4B5563',
+        'dark-background': '#0B0F17',
+        'dark-on-background': '#F9FAFB',
+        'dark-surface': '#111827',
+        'dark-on-surface': '#F9FAFB',
+        'dark-surface-subtle': '#1F2937',
+        'dark-on-surface-subtle': '#E5E7EB',
+        'dark-on-surface-muted': '#9CA3AF',
+        'dark-border': '#1F2937',
+        'dark-primary': '#4F46E5',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-hover': '#6366F1',
+        'dark-primary-container': '#1E1B4B',
+        'dark-on-primary-container': '#C7D2FE',
+        'dark-danger': '#DC2626',
+        'dark-on-danger': '#FFFFFF',
+        'dark-danger-container': '#450A0A',
+        'dark-on-danger-container': '#FCA5A5',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FCD34D',
+        'dark-info-container': '#172554',
+        'dark-on-info-container': '#93C5FD',
+        'dark-success-container': '#052E16',
+        'dark-on-success-container': '#86EFAC',
+        'dark-neutral-container': '#1F2937',
+        'dark-on-neutral-container': '#D1D5DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar -->
+    <aside class="hidden md:flex w-60 shrink-0 min-h-[1024px] bg-light-surface border-r border-light-border flex-col justify-between p-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <!-- Logo -->
+        <div class="flex items-center gap-sm px-sm py-xs">
+          <div class="w-7 h-7 rounded bg-light-primary flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">check_box</span>
+          </div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Kairo</span>
+        </div>
+
+        <!-- Primary Nav -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="../my-team/MyTeam.html" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-light-primary-container text-light-on-primary-container">
+            <span class="material-symbols-outlined" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Team</span>
+          </a>
+          <a href="../my-tasks/MyTasks.html" class="flex items-center gap-sm px-sm py-sm rounded text-light-on-surface-subtle hover:bg-light-surface-subtle hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">task_alt</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Tasks</span>
+          </a>
+
+          <!-- Reserved slot for future third section -->
+          <div class="pt-md mt-sm border-t border-light-border" aria-hidden="true"></div>
+        </nav>
+      </div>
+
+      <!-- Workspace Footer -->
+      <div class="px-sm py-sm rounded bg-light-background border border-light-border flex items-center justify-between">
+        <div class="flex items-center gap-sm min-w-0">
+          <div class="w-2 h-2 rounded-full bg-status-done shrink-0"></div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-subtle truncate">Core Product</span>
+        </div>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted tabular-nums">12</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Bar -->
+      <header class="h-16 bg-light-surface border-b border-light-border px-lg flex items-center justify-between gap-md shrink-0">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">My Team</h1>
+
+        <div class="flex items-center gap-md">
+          <!-- Search -->
+          <div class="relative w-72">
+            <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-light-on-surface-muted pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" id="team-search" placeholder="Search tasks or assignees..." aria-label="Search tasks or assignees" class="w-full pl-xl pr-sm py-xs bg-light-background border border-light-border rounded text-body-sm text-light-on-surface placeholder:text-light-on-surface-muted focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+          </div>
+
+          <!-- Notifications -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-subtle hover:text-light-on-surface hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-primary"></span>
+          </button>
+
+          <!-- User Avatar -->
+          <button type="button" aria-label="Elena Lin account menu" class="flex items-center gap-sm pl-xs pr-sm py-xs rounded-full hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md">EL</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Elena Lin</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-lg max-w-7xl w-full mx-auto flex flex-col gap-md">
+
+        <!-- Filter & Primary Action Toolbar -->
+        <section aria-label="Task filters and actions" class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <!-- Assignee Filter -->
+            <div class="relative">
+              <select aria-label="Filter by Assignee" class="pl-sm pr-lg py-xs bg-light-surface border border-light-border rounded text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+                <option value="all">Assignee: All</option>
+                <option value="elena">Elena Lin</option>
+                <option value="marcus">Marcus Chen</option>
+                <option value="sofia">Sofia Patel</option>
+                <option value="david">David Kim</option>
+              </select>
+            </div>
+
+            <!-- Priority Filter -->
+            <div class="relative">
+              <select aria-label="Filter by Priority" class="pl-sm pr-lg py-xs bg-light-surface border border-light-border rounded text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+                <option value="all">Priority: All</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+
+            <!-- Status Filter -->
+            <div class="relative">
+              <select aria-label="Filter by Status" class="pl-sm pr-lg py-xs bg-light-surface border border-light-border rounded text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+                <option value="all">Status: All</option>
+                <option value="todo">To Do</option>
+                <option value="in-progress">In Progress</option>
+                <option value="done">Done</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </div>
+
+            <!-- Due Date Filter -->
+            <div class="relative">
+              <select aria-label="Filter by Due Date" class="pl-sm pr-lg py-xs bg-light-surface border border-light-border rounded text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+                <option value="all">Due Date: Any</option>
+                <option value="today">Today</option>
+                <option value="week">This Week</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Primary & Member CTAs -->
+          <div class="flex items-center gap-sm">
+            <button id="open-add-member-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openAddMemberModal()" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-light-surface text-light-on-surface border border-light-border hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Member</span>
+            </button>
+            <button id="open-add-drawer-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openDrawer()" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Task</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Task Table Card -->
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-light-surface border border-light-border rounded-lg overflow-hidden">
+          <div class="overflow-x-auto max-h-[680px]">
+            <table class="w-full text-left border-collapse">
+              <thead class="sticky top-0 z-10 bg-light-surface-subtle border-b border-light-border">
+                <tr>
+                  <th scope="col" class="w-16 px-md py-sm text-light-on-surface-subtle">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">No.</span>
+                  </th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-subtle">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Title</span>
+                  </th>
+                  <th scope="col" class="px-md py-sm text-light-on-surface-subtle max-w-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Description</span>
+                  </th>
+                  <th scope="col" class="w-36 px-md py-sm text-light-on-surface-subtle">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Created At</span>
+                  </th>
+                  <th scope="col" class="w-36 px-md py-sm text-light-on-surface-subtle">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Due Date</span>
+                  </th>
+                  <th scope="col" class="w-36 px-md py-sm text-right text-light-on-surface-subtle">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-border">
+
+                <!-- Row 1 (Expanded by default) -->
+                <tr class="bg-light-background hover:bg-light-surface-subtle/60 transition-colors duration-state-change cursor-pointer" onclick="toggleRow(&#39;row-1&#39;)">
+                  <td class="px-md py-md tabular-nums text-light-on-surface-muted">
+                    <div class="flex items-center gap-xs">
+                      <span class="material-symbols-outlined text-light-on-surface-muted" aria-hidden="true">expand_more</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">01</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-md text-light-on-surface">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Audit Q4 API rate limits</span>
+                  </td>
+                  <td class="px-md py-md max-w-xs">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted truncate">
+                      Review gateway throttling rules for enterprise webhook endpoints before traffic spike.
+                    </p>
+                  </td>
+                  <td class="px-md py-md tabular-nums text-light-on-surface-muted">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 12, 2026</span>
+                  </td>
+                  <td class="px-md py-md tabular-nums text-light-on-surface">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 18, 2026</span>
+                  </td>
+                  <td class="px-md py-md text-right" onclick="event.stopPropagation()">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" aria-label="Edit task" onclick="openDrawer()" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle transition-colors">
+                        <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Set reminder" onclick="openReminderModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-primary hover:bg-light-primary-container transition-colors">
+                        <span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>
+                      </button>
+                      <button type="button" aria-label="Delete task" onclick="openDeleteModal(&#39;Audit Q4 API rate limits&#39;)" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-on-danger-container hover:bg-light-danger-container transition-colors">
+                        <span class="material-symbols-outlined" aria-hidden="true">delete_outline</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 1 Expanded Assignment Details -->
+                <tr id="row-1-detail" class="bg-light-background">
+                  <td colspan="6" class="px-lg py-md border-t border-light-border">
+                    <div class="flex flex-wrap items-center justify-between gap-lg pl-lg">
+                      <div class="flex flex-wrap items-center gap-xl">
+                        <!-- Assignee -->
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Assignee</span>
+                          <div class="flex items-center gap-sm">
+                            <span class="w-6 h-6 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md">MC</span>
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Marcus Chen</span>
+                          </div>
+                        </div>
+
+                        <!-- Priority -->
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Priority</span>
+                          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-danger-container text-light-on-danger-container">
+                            <span class="w-1.5 h-1.5 rounded-full bg-priority-high"></span>
+                            <span data-design-text-token="label-md" class="font-label text-label-md">High</span>
+                          </span>
+                        </div>
+
+                        <!-- Due Date -->
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Due Date</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface tabular-nums">Dec 18, 2026</span>
+                        </div>
+
+                        <!-- Status -->
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Status</span>
+                          <span class="inline-flex items-center px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container">
+                            <span data-design-text-token="label-md" class="font-label text-label-md">In Progress</span>
+                          </span>
+                        </div>
+                      </div>
+
+                      <!-- Expanded Row Actions -->
+                      <div class="flex items-center gap-sm">
+                        <button type="button" onclick="openDrawer()" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-light-surface border border-light-border text-light-on-surface hover:bg-light-surface-subtle transition-colors">
+                          <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                          <span data-design-text-token="label-md" class="font-label text-label-md">Edit</span>
+                        </button>
+                        <button type="button" onclick="openReminderModal()" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-light-surface border border-light-border text-light-on-surface hover:bg-light-surface-subtle transition-colors">
+                          <span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>
+                          <span data-design-text-token="label-md" class="font-label text-label-md">Set Reminder</span>
+                        </button>
+                        <button type="button" onclick="openDeleteModal(&#39;Audit Q4 API rate limits&#39;)" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-light-surface border border-light-border text-light-on-danger-container hover:bg-light-danger-container transition-colors">
+                          <span class="material-symbols-outlined" aria-hidden="true">delete_outline</span>
+                          <span data-design-text-token="label-md" class="font-label text-label-md">Delete</span>
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr class="hover:bg-light-background transition-colors duration-state-change cursor-pointer" onclick="toggleRow(&#39;row-2&#39;)">
+                  <td class="px-md py-md tabular-nums text-light-on-surface-muted">
+                    <div class="flex items-center gap-xs">
+                      <span class="material-symbols-outlined text-light-on-surface-muted" aria-hidden="true">chevron_right</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">02</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-md text-light-on-surface">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Finalize SSO SAML metadata</span>
+                  </td>
+                  <td class="px-md py-md max-w-xs">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted truncate">
+                      Update Okta identity provider certificate and verify staging login redirect URIs.
+                    </p>
+                  </td>
+                  <td class="px-md py-md tabular-nums text-light-on-surface-muted">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 10, 2026</span>
+                  </td>
+                  <td class="px-md py-md tabular-nums text-light-on-danger-container">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 15, 2026</span>
+                  </td>
+                  <td class="px-md py-md text-right" onclick="event.stopPropagation()">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" aria-label="Edit task" onclick="openDrawer()" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle">
+                        <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Set reminder" onclick="openReminderModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-primary hover:bg-light-primary-container">
+                        <span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>
+                      </button>
+                      <button type="button" aria-label="Delete task" onclick="openDeleteModal(&#39;Finalize SSO SAML metadata&#39;)" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-on-danger-container hover:bg-light-danger-container">
+                        <span class="material-symbols-outlined" aria-hidden="true">delete_outline</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr id="row-2-detail" hidden class="bg-light-background">
+                  <td colspan="6" class="px-lg py-md border-t border-light-border">
+                    <div class="flex flex-wrap items-center justify-between gap-lg pl-lg">
+                      <div class="flex flex-wrap items-center gap-xl">
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Assignee</span>
+                          <div class="flex items-center gap-sm">
+                            <span class="w-6 h-6 rounded-full bg-light-info-container text-light-on-info-container flex items-center justify-center font-label text-label-md">SP</span>
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Sofia Patel</span>
+                          </div>
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Priority</span>
+                          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container">
+                            <span class="w-1.5 h-1.5 rounded-full bg-priority-medium"></span>
+                            <span data-design-text-token="label-md" class="font-label text-label-md">Medium</span>
+                          </span>
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Due Date</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-danger-container tabular-nums">Dec 15, 2026</span>
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Status</span>
+                          <span class="inline-flex items-center px-sm py-xs rounded-full bg-light-danger-container text-light-on-danger-container">
+                            <span data-design-text-token="label-md" class="font-label text-label-md">Overdue</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr class="hover:bg-light-background transition-colors duration-state-change cursor-pointer" onclick="toggleRow(&#39;row-3&#39;)">
+                  <td class="px-md py-md tabular-nums text-light-on-surface-muted">
+                    <div class="flex items-center gap-xs">
+                      <span class="material-symbols-outlined text-light-on-surface-muted" aria-hidden="true">chevron_right</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">03</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-md text-light-on-surface">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Publish onboarding checklist copy</span>
+                  </td>
+                  <td class="px-md py-md max-w-xs">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted truncate">
+                      Coordinate with product marketing on empty-state microcopy for new workspaces.
+                    </p>
+                  </td>
+                  <td class="px-md py-md tabular-nums text-light-on-surface-muted">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 08, 2026</span>
+                  </td>
+                  <td class="px-md py-md tabular-nums text-light-on-surface">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 19, 2026</span>
+                  </td>
+                  <td class="px-md py-md text-right" onclick="event.stopPropagation()">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" aria-label="Edit task" onclick="openDrawer()" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle">
+                        <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Set reminder" onclick="openReminderModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-primary hover:bg-light-primary-container">
+                        <span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>
+                      </button>
+                      <button type="button" aria-label="Delete task" onclick="openDeleteModal(&#39;Publish onboarding checklist copy&#39;)" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-on-danger-container hover:bg-light-danger-container">
+                        <span class="material-symbols-outlined" aria-hidden="true">delete_outline</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr id="row-3-detail" hidden class="bg-light-background">
+                  <td colspan="6" class="px-lg py-md border-t border-light-border">
+                    <div class="flex flex-wrap items-center justify-between gap-lg pl-lg">
+                      <div class="flex flex-wrap items-center gap-xl">
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Assignee</span>
+                          <div class="flex items-center gap-sm">
+                            <span class="w-6 h-6 rounded-full bg-light-success-container text-light-on-success-container flex items-center justify-center font-label text-label-md">DK</span>
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">David Kim</span>
+                          </div>
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Priority</span>
+                          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-info-container text-light-on-info-container">
+                            <span class="w-1.5 h-1.5 rounded-full bg-priority-low"></span>
+                            <span data-design-text-token="label-md" class="font-label text-label-md">Low</span>
+                          </span>
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Status</span>
+                          <span class="inline-flex items-center px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container">
+                            <span data-design-text-token="label-md" class="font-label text-label-md">Done</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr class="hover:bg-light-background transition-colors duration-state-change cursor-pointer" onclick="toggleRow(&#39;row-4&#39;)">
+                  <td class="px-md py-md tabular-nums text-light-on-surface-muted">
+                    <div class="flex items-center gap-xs">
+                      <span class="material-symbols-outlined text-light-on-surface-muted" aria-hidden="true">chevron_right</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">04</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-md text-light-on-surface">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Migrate billing webhooks to v3</span>
+                  </td>
+                  <td class="px-md py-md max-w-xs">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted truncate">
+                      Verify idempotency keys and retry backoff intervals on invoice.paid events.
+                    </p>
+                  </td>
+                  <td class="px-md py-md tabular-nums text-light-on-surface-muted">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 14, 2026</span>
+                  </td>
+                  <td class="px-md py-md tabular-nums text-light-on-surface">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 22, 2026</span>
+                  </td>
+                  <td class="px-md py-md text-right" onclick="event.stopPropagation()">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" aria-label="Edit task" onclick="openDrawer()" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle">
+                        <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Set reminder" onclick="openReminderModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-primary hover:bg-light-primary-container">
+                        <span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>
+                      </button>
+                      <button type="button" aria-label="Delete task" onclick="openDeleteModal(&#39;Migrate billing webhooks to v3&#39;)" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-on-danger-container hover:bg-light-danger-container">
+                        <span class="material-symbols-outlined" aria-hidden="true">delete_outline</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr id="row-4-detail" hidden class="bg-light-background">
+                  <td colspan="6" class="px-lg py-md border-t border-light-border">
+                    <div class="flex flex-wrap items-center justify-between gap-lg pl-lg">
+                      <div class="flex flex-wrap items-center gap-xl">
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Assignee</span>
+                          <div class="flex items-center gap-sm">
+                            <span class="w-6 h-6 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md">EL</span>
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Elena Lin</span>
+                          </div>
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Priority</span>
+                          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container">
+                            <span class="w-1.5 h-1.5 rounded-full bg-priority-medium"></span>
+                            <span data-design-text-token="label-md" class="font-label text-label-md">Medium</span>
+                          </span>
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Status</span>
+                          <span class="inline-flex items-center px-sm py-xs rounded-full bg-light-neutral-container text-light-on-neutral-container">
+                            <span data-design-text-token="label-md" class="font-label text-label-md">To Do</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5 -->
+                <tr class="hover:bg-light-background transition-colors duration-state-change cursor-pointer" onclick="toggleRow(&#39;row-5&#39;)">
+                  <td class="px-md py-md tabular-nums text-light-on-surface-muted">
+                    <div class="flex items-center gap-xs">
+                      <span class="material-symbols-outlined text-light-on-surface-muted" aria-hidden="true">chevron_right</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">05</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-md text-light-on-surface">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Prepare SOC2 evidence export</span>
+                  </td>
+                  <td class="px-md py-md max-w-xs">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted truncate">
+                      Collect access review logs and quarterly DB backup verification screenshots.
+                    </p>
+                  </td>
+                  <td class="px-md py-md tabular-nums text-light-on-surface-muted">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 15, 2026</span>
+                  </td>
+                  <td class="px-md py-md tabular-nums text-light-on-surface">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 28, 2026</span>
+                  </td>
+                  <td class="px-md py-md text-right" onclick="event.stopPropagation()">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" aria-label="Edit task" onclick="openDrawer()" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle">
+                        <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Set reminder" onclick="openReminderModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-primary hover:bg-light-primary-container">
+                        <span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>
+                      </button>
+                      <button type="button" aria-label="Delete task" onclick="openDeleteModal(&#39;Prepare SOC2 evidence export&#39;)" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-on-danger-container hover:bg-light-danger-container">
+                        <span class="material-symbols-outlined" aria-hidden="true">delete_outline</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr id="row-5-detail" hidden class="bg-light-background">
+                  <td colspan="6" class="px-lg py-md border-t border-light-border">
+                    <div class="flex flex-wrap items-center justify-between gap-lg pl-lg">
+                      <div class="flex flex-wrap items-center gap-xl">
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Assignee</span>
+                          <div class="flex items-center gap-sm">
+                            <span class="w-6 h-6 rounded-full bg-light-info-container text-light-on-info-container flex items-center justify-center font-label text-label-md">SP</span>
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Sofia Patel</span>
+                          </div>
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Priority</span>
+                          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-danger-container text-light-on-danger-container">
+                            <span class="w-1.5 h-1.5 rounded-full bg-priority-high"></span>
+                            <span data-design-text-token="label-md" class="font-label text-label-md">High</span>
+                          </span>
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Status</span>
+                          <span class="inline-flex items-center px-sm py-xs rounded-full bg-light-neutral-container text-light-on-neutral-container">
+                            <span data-design-text-token="label-md" class="font-label text-label-md">To Do</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Team Members Section -->
+        <section aria-label="Team members" class="bg-light-surface border border-light-border rounded-lg overflow-hidden">
+          <div class="px-md py-sm bg-light-surface-subtle border-b border-light-border flex items-center justify-between">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Team Members</h2>
+            <span id="member-count" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-subtle tabular-nums">4 members</span>
+          </div>
+          <div id="team-members-list" class="divide-y divide-light-border">
+            <div class="px-md py-sm flex flex-wrap items-center justify-between gap-md hover:bg-light-background transition-colors">
+              <div class="flex items-center gap-sm min-w-0">
+                <span class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">MC</span>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Marcus Chen</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted truncate">marcus@kairo.app · Staff Backend Engineer</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-xs">
+                <button type="button" onclick="openAddMemberModal(&#39;Marcus Chen&#39;,&#39;marcus@kairo.app&#39;,&#39;Staff Backend Engineer&#39;)" class="px-sm py-xs rounded text-light-on-surface-subtle hover:bg-light-surface-subtle">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Edit</span>
+                </button>
+                <button type="button" onclick="this.closest(&#39;div.px-md&#39;).remove()" class="px-sm py-xs rounded text-light-on-danger-container hover:bg-light-danger-container">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Remove</span>
+                </button>
+              </div>
+            </div>
+            <div class="px-md py-sm flex flex-wrap items-center justify-between gap-md hover:bg-light-background transition-colors">
+              <div class="flex items-center gap-sm min-w-0">
+                <span class="w-9 h-9 rounded-full bg-light-info-container text-light-on-info-container flex items-center justify-center font-label text-label-md shrink-0">SP</span>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Sofia Patel</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted truncate">sofia@kairo.app · Security Lead</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-xs">
+                <button type="button" onclick="openAddMemberModal(&#39;Sofia Patel&#39;,&#39;sofia@kairo.app&#39;,&#39;Security Lead&#39;)" class="px-sm py-xs rounded text-light-on-surface-subtle hover:bg-light-surface-subtle">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Edit</span>
+                </button>
+                <button type="button" onclick="this.closest(&#39;div.px-md&#39;).remove()" class="px-sm py-xs rounded text-light-on-danger-container hover:bg-light-danger-container">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Remove</span>
+                </button>
+              </div>
+            </div>
+            <div class="px-md py-sm flex flex-wrap items-center justify-between gap-md hover:bg-light-background transition-colors">
+              <div class="flex items-center gap-sm min-w-0">
+                <span class="w-9 h-9 rounded-full bg-light-success-container text-light-on-success-container flex items-center justify-center font-label text-label-md shrink-0">DK</span>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">David Kim</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted truncate">david@kairo.app · Product Manager</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-xs">
+                <button type="button" onclick="openAddMemberModal(&#39;David Kim&#39;,&#39;david@kairo.app&#39;,&#39;Product Manager&#39;)" class="px-sm py-xs rounded text-light-on-surface-subtle hover:bg-light-surface-subtle">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Edit</span>
+                </button>
+                <button type="button" onclick="this.closest(&#39;div.px-md&#39;).remove()" class="px-sm py-xs rounded text-light-on-danger-container hover:bg-light-danger-container">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Remove</span>
+                </button>
+              </div>
+            </div>
+            <div class="px-md py-sm flex flex-wrap items-center justify-between gap-md hover:bg-light-background transition-colors">
+              <div class="flex items-center gap-sm min-w-0">
+                <span class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">EL</span>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Elena Lin</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted truncate">elena@kairo.app · Engineering Lead</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-xs">
+                <button type="button" onclick="openAddMemberModal(&#39;Elena Lin&#39;,&#39;elena@kairo.app&#39;,&#39;Engineering Lead&#39;)" class="px-sm py-xs rounded text-light-on-surface-subtle hover:bg-light-surface-subtle">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Edit</span>
+                </button>
+                <button type="button" onclick="this.closest(&#39;div.px-md&#39;).remove()" class="px-sm py-xs rounded text-light-on-danger-container hover:bg-light-danger-container">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Remove</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Right-side Add Task Drawer -->
+  <dialog id="add-task-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="drawer-title" class="fixed inset-y-0 right-0 left-auto m-0 h-full max-h-none w-full max-w-md bg-light-surface text-light-on-surface border-l border-light-border shadow-xl p-0 backdrop:bg-light-on-background/25">
+    <div class="h-full flex flex-col">
+      <header class="flex items-center justify-between px-lg py-md border-b border-light-border">
+        <h2 id="drawer-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Add Task</h2>
+        <button type="button" onclick="closeDrawer()" aria-label="Close drawer" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form class="flex-1 overflow-y-auto p-lg flex flex-col gap-md" onsubmit="event.preventDefault(); closeDrawer();">
+        <div class="flex flex-col gap-xs">
+          <label for="task-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Title</label>
+          <input id="task-title" type="text" placeholder="e.g. Review Q4 security checklist" class="w-full px-sm py-sm bg-light-surface border border-light-border rounded text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="task-desc" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Description</label>
+          <textarea id="task-desc" rows="3" placeholder="Add context, links, or acceptance criteria..." class="w-full px-sm py-sm bg-light-surface border border-light-border rounded text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="task-assignee" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Assignee</label>
+            <select id="task-assignee" class="w-full px-sm py-sm bg-light-surface border border-light-border rounded text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option>Marcus Chen</option>
+              <option>Elena Lin</option>
+              <option>Sofia Patel</option>
+              <option>David Kim</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="task-priority" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Priority</label>
+            <select id="task-priority" class="w-full px-sm py-sm bg-light-surface border border-light-border rounded text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option>High</option>
+              <option selected>Medium</option>
+              <option>Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="task-due" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Due Date</label>
+            <input id="task-due" type="date" value="2026-12-20" class="w-full px-sm py-sm bg-light-surface border border-light-border rounded text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="task-status" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Status</label>
+            <select id="task-status" class="w-full px-sm py-sm bg-light-surface border border-light-border rounded text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option selected>To Do</option>
+              <option>In Progress</option>
+              <option>Done</option>
+              <option>Overdue</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-auto pt-md border-t border-light-border flex items-center justify-end gap-sm">
+          <button type="button" onclick="closeDrawer()" class="px-md py-sm rounded bg-light-surface text-light-on-surface border border-light-border hover:bg-light-surface-subtle">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </button>
+          <button type="submit" class="px-md py-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Task</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Delete Confirmation Modal -->
+  <dialog id="delete-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="delete-modal-title" class="m-auto w-full max-w-md bg-light-surface text-light-on-surface border border-light-border rounded-lg shadow-xl p-lg backdrop:bg-light-on-background/30">
+    <header class="flex items-start gap-md mb-md">
+      <div class="flex items-center justify-center w-10 h-10 rounded-full bg-light-danger-container text-light-on-danger-container shrink-0">
+        <span class="material-symbols-outlined" aria-hidden="true">delete_outline</span>
+      </div>
+      <div>
+        <h2 id="delete-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Delete task?</h2>
+        <p id="delete-modal-body" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted mt-xs">
+          This will permanently delete this task and any scheduled reminders. This action cannot be undone.
+        </p>
+      </div>
+    </header>
+    <footer class="flex items-center justify-end gap-sm pt-md border-t border-light-border">
+      <button type="button" onclick="document.getElementById(&#39;delete-modal&#39;).close()" class="px-md py-sm rounded bg-light-surface text-light-on-surface border border-light-border hover:bg-light-surface-subtle">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+      </button>
+      <button type="button" onclick="document.getElementById(&#39;delete-modal&#39;).close()" class="px-md py-sm rounded bg-light-danger text-light-on-danger hover:opacity-90">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Delete Task</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Reminder Modal/Popover -->
+  <dialog id="reminder-modal" aria-labelledby="reminder-modal-title" class="m-auto w-full max-w-xs bg-light-surface text-light-on-surface border border-light-border rounded-lg shadow-xl p-md backdrop:bg-light-on-background/20">
+    <div class="flex items-center justify-between mb-sm">
+      <h2 id="reminder-modal-title" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Set Reminder</h2>
+      <button type="button" onclick="document.getElementById(&#39;reminder-modal&#39;).close()" aria-label="Close reminder" class="w-7 h-7 inline-flex items-center justify-center rounded-sm text-light-on-surface-muted hover:bg-light-surface-subtle">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="flex flex-col gap-sm">
+      <input type="date" value="2026-12-17" class="w-full px-sm py-xs bg-light-background border border-light-border rounded text-body-sm text-light-on-surface">
+      <input type="time" value="09:00" class="w-full px-sm py-xs bg-light-background border border-light-border rounded text-body-sm text-light-on-surface">
+      <div class="flex items-center justify-end gap-sm pt-sm border-t border-light-border">
+        <button type="button" onclick="document.getElementById(&#39;reminder-modal&#39;).close()" class="px-sm py-xs rounded text-light-on-surface-muted hover:text-light-on-surface">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Cancel</span>
+        </button>
+        <button type="button" onclick="document.getElementById(&#39;reminder-modal&#39;).close()" class="px-md py-xs rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Save Reminder</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Add Member Modal -->
+  <dialog id="add-member-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="add-member-modal-title" class="m-auto w-full max-w-md bg-light-surface text-light-on-surface border border-light-border rounded-lg shadow-xl p-0 backdrop:bg-light-on-background/30">
+    <header class="flex items-center justify-between px-lg py-md border-b border-light-border">
+      <div>
+        <h2 id="add-member-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Add Member</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Added members appear in the task Assignee dropdown.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;add-member-modal&#39;).close()" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form class="p-lg flex flex-col gap-md" novalidate onsubmit="saveNewMember(event)">
+      <div class="flex items-center gap-md">
+        <label for="mt-member-photo" class="relative w-14 h-14 rounded-full bg-light-surface-subtle border border-dashed border-light-border flex items-center justify-center cursor-pointer hover:border-light-primary overflow-hidden shrink-0">
+          <img id="mt-photo-preview" src alt="Preview" class="hidden w-full h-full object-cover">
+          <span id="mt-photo-icon" class="material-symbols-outlined text-light-on-surface-muted" aria-hidden="true">add_a_photo</span>
+          <input id="mt-member-photo" type="file" accept="image/*" class="sr-only" onchange="previewMemberPhoto(event)">
+        </label>
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Photo</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Circular upload with preview</span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <label for="mt-member-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Name <span class="text-priority-high" aria-hidden="true">*</span></label>
+        <input id="mt-member-name" type="text" required placeholder="e.g. Jordan Rivera" class="w-full px-sm py-sm bg-light-surface border border-light-border rounded text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+      </div>
+      <div class="flex flex-col gap-xs">
+        <label for="mt-member-email" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email <span class="text-priority-high" aria-hidden="true">*</span></label>
+        <input id="mt-member-email" type="email" required placeholder="jordan@kairo.app" class="w-full px-sm py-sm bg-light-surface border border-light-border rounded text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+      </div>
+      <div class="flex flex-col gap-xs">
+        <label for="mt-member-designation" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Designation</label>
+        <input id="mt-member-designation" type="text" placeholder="e.g. Product Designer" class="w-full px-sm py-sm bg-light-surface border border-light-border rounded text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+      </div>
+      <footer class="flex items-center justify-end gap-sm pt-md border-t border-light-border">
+        <button type="button" onclick="document.getElementById(&#39;add-member-modal&#39;).close()" class="px-md py-sm rounded bg-light-surface text-light-on-surface border border-light-border hover:bg-light-surface-subtle">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="px-md py-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Member</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    function toggleRow(id) {
+      const detail = document.getElementById(id + '-detail');
+      if (detail) detail.hidden = !detail.hidden;
+    }
+    function openDrawer() {
+      document.getElementById('add-task-drawer').showModal();
+    }
+    function closeDrawer() {
+      document.getElementById('add-task-drawer').close();
+    }
+    function openDeleteModal(title) {
+      document.getElementById('delete-modal-body').textContent =
+        'Are you sure you want to delete "' + title + '"? This action cannot be undone.';
+      document.getElementById('delete-modal').showModal();
+    }
+    function openReminderModal() {
+      document.getElementById('reminder-modal').showModal();
+    }
+    function openAddMemberModal(name, email, role) {
+      document.getElementById('mt-member-name').value = name || '';
+      document.getElementById('mt-member-email').value = email || '';
+      document.getElementById('mt-member-designation').value = role || '';
+      document.getElementById('add-member-modal').showModal();
+    }
+    function previewMemberPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('mt-photo-preview');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        document.getElementById('mt-photo-icon').classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+    function saveNewMember(e) {
+      e.preventDefault();
+      const name = document.getElementById('mt-member-name').value.trim();
+      const email = document.getElementById('mt-member-email').value.trim();
+      const role = document.getElementById('mt-member-designation').value.trim() || 'Team Member';
+      if (!name || !email) return;
+      const opt = document.createElement('option');
+      opt.textContent = name;
+      document.getElementById('task-assignee').appendChild(opt);
+      document.getElementById('add-member-modal').close();
+    }
+  </script>
+
+
+</body></html>

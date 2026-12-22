@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empty State &amp; Add Task Drawer — Kairo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'priority-high': '#DC2626',
+        'priority-medium': '#D97706',
+        'priority-low': '#2563EB',
+        'status-done': '#16A34A',
+        'light-background': '#F7F8FA',
+        'light-on-background': '#111827',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111827',
+        'light-surface-subtle': '#F3F4F6',
+        'light-on-surface-subtle': '#374151',
+        'light-on-surface-muted': '#6B7280',
+        'light-border': '#E5E7EB',
+        'light-primary': '#4F46E5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#4338CA',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#3730A3',
+        'light-danger': '#DC2626',
+        'light-on-danger': '#FFFFFF',
+        'light-danger-container': '#FEF2F2',
+        'light-on-danger-container': '#B91C1C',
+        'light-warning-container': '#FFFBEB',
+        'light-on-warning-container': '#B45309',
+        'light-info-container': '#EFF6FF',
+        'light-on-info-container': '#1D4ED8',
+        'light-success-container': '#F0FDF4',
+        'light-on-success-container': '#15803D',
+        'light-neutral-container': '#F3F4F6',
+        'light-on-neutral-container': '#4B5563',
+        'dark-background': '#0B0F17',
+        'dark-on-background': '#F9FAFB',
+        'dark-surface': '#111827',
+        'dark-on-surface': '#F9FAFB',
+        'dark-surface-subtle': '#1F2937',
+        'dark-on-surface-subtle': '#E5E7EB',
+        'dark-on-surface-muted': '#9CA3AF',
+        'dark-border': '#1F2937',
+        'dark-primary': '#4F46E5',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-hover': '#6366F1',
+        'dark-primary-container': '#1E1B4B',
+        'dark-on-primary-container': '#C7D2FE',
+        'dark-danger': '#DC2626',
+        'dark-on-danger': '#FFFFFF',
+        'dark-danger-container': '#450A0A',
+        'dark-on-danger-container': '#FCA5A5',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FCD34D',
+        'dark-info-container': '#172554',
+        'dark-on-info-container': '#93C5FD',
+        'dark-success-container': '#052E16',
+        'dark-on-success-container': '#86EFAC',
+        'dark-neutral-container': '#1F2937',
+        'dark-on-neutral-container': '#D1D5DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="relative min-h-[1024px] flex bg-light-background overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-light-surface border-r border-light-border flex flex-col justify-between p-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center gap-sm px-sm py-xs">
+          <div class="w-7 h-7 rounded bg-light-primary flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">check_box</span>
+          </div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Kairo</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="#" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-light-primary-container text-light-on-primary-container">
+            <span class="material-symbols-outlined" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Team</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-sm py-sm rounded text-light-on-surface-subtle hover:bg-light-surface-subtle">
+            <span class="material-symbols-outlined" aria-hidden="true">task_alt</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Tasks</span>
+          </a>
+          <div class="pt-md mt-sm border-t border-light-border" aria-hidden="true"></div>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Column with Empty State -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-light-surface border-b border-light-border px-lg flex items-center justify-between gap-md shrink-0">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">My Team</h1>
+        <div class="flex items-center gap-md">
+          <button type="button" aria-label="Elena Lin account menu" class="flex items-center gap-sm pl-xs pr-sm py-xs rounded-full">
+            <span class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md">EL</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Elena Lin</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-lg flex items-center justify-center">
+        <!-- Empty State Card -->
+        <div class="max-w-sm w-full text-center flex flex-col items-center gap-md p-xl bg-light-surface border border-light-border rounded-lg">
+          <div class="w-12 h-12 rounded-full bg-light-surface-subtle border border-light-border flex items-center justify-center text-light-on-surface-muted">
+            <span class="material-symbols-outlined" aria-hidden="true">inbox</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">No team tasks yet</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+              Create your first task to assign work, set priorities, and track team due dates.
+            </p>
+          </div>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover">
+            <span class="material-symbols-outlined" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Task</span>
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <!-- Open Right-Side Add Task Drawer -->
+    <aside data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-label="Add Task Drawer" class="w-[420px] shrink-0 min-h-[1024px] bg-light-surface border-l border-light-border shadow-xl flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="flex items-center justify-between px-lg py-md border-b border-light-border">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Add Task</h2>
+        <button type="button" aria-label="Close drawer" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form class="flex-1 p-lg flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <label for="drawer-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Title</label>
+          <input id="drawer-title" type="text" value="Audit Q4 API rate limits" class="w-full px-sm py-sm bg-light-surface border border-light-border rounded text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="drawer-desc" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Description</label>
+          <textarea id="drawer-desc" rows="4" class="w-full px-sm py-sm bg-light-surface border border-light-border rounded text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">Review gateway throttling rules for enterprise webhook endpoints before traffic spike.</textarea>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="drawer-assignee" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Assignee</label>
+          <select id="drawer-assignee" class="w-full px-sm py-sm bg-light-surface border border-light-border rounded text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <option selected>Marcus Chen</option>
+            <option>Elena Lin</option>
+            <option>Sofia Patel</option>
+            <option>David Kim</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="drawer-priority" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Priority</label>
+            <select id="drawer-priority" class="w-full px-sm py-sm bg-light-surface border border-light-border rounded text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option selected>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="drawer-due" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Due Date</label>
+            <input id="drawer-due" type="date" value="2026-12-18" class="w-full px-sm py-sm bg-light-surface border border-light-border rounded text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="drawer-status" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Status</label>
+          <select id="drawer-status" class="w-full px-sm py-sm bg-light-surface border border-light-border rounded text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <option>To Do</option>
+            <option selected>In Progress</option>
+            <option>Done</option>
+            <option>Overdue</option>
+          </select>
+        </div>
+      </form>
+
+      <footer class="flex items-center justify-end gap-sm px-lg py-md border-t border-light-border bg-light-background">
+        <button type="button" class="px-md py-sm rounded bg-light-surface text-light-on-surface border border-light-border hover:bg-light-surface-subtle">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button type="button" class="px-md py-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Task</span>
+        </button>
+      </footer>
+    </aside>
+
+  </div>
+
+
+</body></html>

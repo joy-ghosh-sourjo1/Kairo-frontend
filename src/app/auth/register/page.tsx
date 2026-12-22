@@ -1,5 +1,18 @@
+"use client";
+
 import Link from "next/link";
-import { Camera, CheckSquare } from "lucide-react";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import {
+  AlertCircle,
+  Building2,
+  CheckSquare,
+  Loader2,
+  Mail,
+  Phone,
+  User,
+} from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -13,148 +26,251 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PasswordInput } from "../_components/password-input";
 import { ThemeToggle } from "../_components/theme-toggle";
+import { AuthApi } from "@/lib/api/authApi";
+import { useAuth } from "@/lib/auth/authProvider";
+import { getErrorMessage } from "@/lib/apiClient";
 
 export default function RegisterPage() {
+  const router = useRouter();
+  const { refetchUser } = useAuth();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError(null);
+    setLoading(true);
+    const formData = new FormData(e.currentTarget);
+    const payload = {
+      name: String(formData.get("name") ?? "").trim(),
+      email: String(formData.get("email") ?? "").trim(),
+      phone_number: String(formData.get("phone_number") ?? "").trim(),
+      dept: String(formData.get("dept") ?? "").trim(),
+      password: String(formData.get("password") ?? ""),
+    };
+
+    try {
+      await AuthApi.register(payload);
+      await refetchUser();
+      toast.success("Account created successfully", {
+        description: "Welcome to Kairo. You are now signed in.",
+      });
+      router.replace("/dashboard");
+    } catch (err) {
+      const message = getErrorMessage(err, "Unable to create account");
+      setError(message);
+      toast.error(message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-8 sm:p-6 bg-background text-foreground">
-      {/* Theme Toggle */}
-      <div className="w-full max-w-md flex justify-end mb-4">
-        <ThemeToggle />
-      </div>
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-x-hidden bg-background px-4 py-8 text-foreground sm:p-6">
+      {/* Subtle ambient background accent */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-72 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(79,70,229,0.10),transparent)] dark:bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(94,106,210,0.16),transparent)]"
+      />
 
-      {/* Centered Auth Card */}
-      <Card className="w-full max-w-md rounded-xl border border-border bg-card shadow-sm ring-0 [--card-spacing:--spacing(5)] sm:[--card-spacing:--spacing(8)]">
-        <CardHeader className="flex flex-col items-center gap-2 text-center">
-          <div className="flex size-10 items-center justify-center rounded-[10px] bg-primary text-primary-foreground">
-            <CheckSquare className="size-5" aria-hidden="true" />
-          </div>
-          <div className="flex flex-col gap-1">
-            <CardTitle className="font-sans text-xl font-semibold normal-case tracking-tight text-foreground">
-              Create your account
-            </CardTitle>
-            <CardDescription className="text-[13px] leading-[18px] text-pretty">
-              Start organizing your team’s tasks and reminders in minutes.
-            </CardDescription>
-          </div>
-        </CardHeader>
+      <div className="relative z-10 w-full max-w-[440px]">
+        {/* Top bar */}
+        <div className="mb-4 flex items-center justify-between">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground"
+          >
+            <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
+              <CheckSquare className="size-4" aria-hidden="true" />
+            </span>
+            <span>Kairo</span>
+          </Link>
+          <ThemeToggle />
+        </div>
 
-        <CardContent>
-          <form className="flex flex-col gap-4">
-            {/* Profile Photo */}
-            <div className="flex items-center gap-4">
-              <Label
-                htmlFor="reg-photo"
-                className="flex size-14 shrink-0 cursor-pointer items-center justify-center rounded-full border border-dashed border-border bg-muted text-muted-foreground transition-colors hover:border-primary"
-              >
-                <Camera className="size-5" aria-hidden="true" />
-                <input
-                  id="reg-photo"
-                  type="file"
-                  accept="image/*"
-                  className="sr-only"
-                />
-              </Label>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-xs font-medium text-foreground">
-                  Profile Photo
-                </span>
-                <span className="text-[13px] text-muted-foreground">
-                  Optional circular avatar
-                </span>
+        {/* Centered Auth Card */}
+        <Card className="w-full rounded-2xl border border-border bg-card shadow-sm ring-0 [--card-spacing:--spacing(6)] sm:[--card-spacing:--spacing(8)]">
+          <CardHeader className="flex flex-col items-center gap-2.5 pb-1 text-center">
+            <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
+              <CheckSquare className="size-5" aria-hidden="true" />
+            </div>
+            <div className="flex flex-col gap-1">
+              <CardTitle className="font-sans text-xl font-semibold normal-case tracking-tight text-foreground sm:text-[22px]">
+                Create your account
+              </CardTitle>
+              <CardDescription className="text-[13px] leading-[18px] text-pretty">
+                Start organizing your team’s tasks and reminders in minutes.
+              </CardDescription>
+            </div>
+          </CardHeader>
+
+          <CardContent>
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              {error && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-lg border border-destructive/25 bg-destructive/10 px-3 py-2.5 text-[13px] leading-snug text-destructive"
+                >
+                  <AlertCircle
+                    className="mt-0.5 size-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              <div className="flex flex-col gap-1.5">
+                <Label
+                  htmlFor="reg-name"
+                  className="text-xs font-medium normal-case tracking-normal text-foreground"
+                >
+                  Full Name
+                  <span className="text-destructive" aria-hidden="true">
+                    *
+                  </span>
+                </Label>
+                <div className="relative">
+                  <User
+                    className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <Input
+                    id="reg-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    disabled={loading}
+                    placeholder="Enter your full name"
+                    onChange={() => error && setError(null)}
+                    className="h-10 rounded-lg border border-input bg-background py-2 pl-9 pr-3 text-sm transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+                  />
+                </div>
               </div>
-            </div>
 
-            <div className="flex flex-col gap-1.5">
-              <Label
-                htmlFor="reg-name"
-                className="text-xs font-medium normal-case tracking-normal text-foreground"
+              <div className="flex flex-col gap-1.5">
+                <Label
+                  htmlFor="reg-email"
+                  className="text-xs font-medium normal-case tracking-normal text-foreground"
+                >
+                  Email
+                  <span className="text-destructive" aria-hidden="true">
+                    *
+                  </span>
+                </Label>
+                <div className="relative">
+                  <Mail
+                    className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <Input
+                    id="reg-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    disabled={loading}
+                    placeholder="name@company.com"
+                    onChange={() => error && setError(null)}
+                    className="h-10 rounded-lg border border-input bg-background py-2 pl-9 pr-3 text-sm transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <Label
+                  htmlFor="reg-phone"
+                  className="text-xs font-medium normal-case tracking-normal text-foreground"
+                >
+                  Phone{" "}
+                </Label>
+                <div className="relative">
+                  <Phone
+                    className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <Input
+                    id="reg-phone"
+                    name="phone_number"
+                    type="tel"
+                    autoComplete="tel"
+                    disabled={loading}
+                    placeholder="Enter your phone number"
+                    className="h-10 rounded-lg border border-input bg-background py-2 pl-9 pr-3 text-sm transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <Label
+                  htmlFor="reg-department"
+                  className="text-xs font-medium normal-case tracking-normal text-foreground"
+                >
+                  Department{" "}
+                </Label>
+                <div className="relative">
+                  <Building2
+                    className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <Input
+                    id="reg-department"
+                    name="dept"
+                    type="text"
+                    disabled={loading}
+                    placeholder="e.g. Engineering, Marketing"
+                    className="h-10 rounded-lg border border-input bg-background py-2 pl-9 pr-3 text-sm transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <Label
+                  htmlFor="reg-password"
+                  className="text-xs font-medium normal-case tracking-normal text-foreground"
+                >
+                  Password
+                  <span className="text-destructive" aria-hidden="true">
+                    *
+                  </span>
+                </Label>
+                <PasswordInput
+                  id="reg-password"
+                  name="password"
+                  autoComplete="new-password"
+                  required
+                  disabled={loading}
+                  showIcon
+                  placeholder="At least 8 characters"
+                />
+              </div>
+
+              <Button
+                type="submit"
+                disabled={loading}
+                className="mt-1 h-10 w-full gap-2 rounded-lg bg-primary text-sm font-medium normal-case tracking-normal text-primary-foreground shadow-xs transition-colors hover:bg-primary/90"
               >
-                Name
-                <span className="text-destructive" aria-hidden="true">
-                  *
-                </span>
-              </Label>
-              <Input
-                id="reg-name"
-                type="text"
-                required
-                placeholder="Enter your full name"
-                className="rounded-lg border-border bg-background px-3 py-2 text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
-              />
-            </div>
+                {loading && (
+                  <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                )}
+                <span>{loading ? "Creating account..." : "Create Account"}</span>
+              </Button>
+            </form>
+          </CardContent>
 
-            <div className="flex flex-col gap-1.5">
-              <Label
-                htmlFor="reg-email"
-                className="text-xs font-medium normal-case tracking-normal text-foreground"
+          <CardFooter className="justify-center border-t border-border bg-muted/30">
+            <p className="text-[13px] text-muted-foreground">
+              Already have an account?{" "}
+              <Link
+                href="/auth/login"
+                className="font-medium text-primary transition-colors hover:underline"
               >
-                Email
-                <span className="text-destructive" aria-hidden="true">
-                  *
-                </span>
-              </Label>
-              <Input
-                id="reg-email"
-                type="email"
-                required
-                placeholder="Enter your email"
-                className="rounded-lg border-border bg-background px-3 py-2 text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <Label
-                htmlFor="reg-phone"
-                className="text-xs font-medium normal-case tracking-normal text-foreground"
-              >
-                Phone
-              </Label>
-              <Input
-                id="reg-phone"
-                type="tel"
-                placeholder="Enter your phone number"
-                className="rounded-lg border-border bg-background px-3 py-2 text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <Label
-                htmlFor="reg-password"
-                className="text-xs font-medium normal-case tracking-normal text-foreground"
-              >
-                Password
-                <span className="text-destructive" aria-hidden="true">
-                  *
-                </span>
-              </Label>
-              <PasswordInput
-                id="reg-password"
-                required
-                placeholder="At least 8 characters"
-              />
-            </div>
-
-            <Button
-              type="submit"
-              className="mt-1 h-10 w-full rounded-lg bg-primary text-sm font-medium normal-case tracking-normal text-primary-foreground hover:bg-primary/90"
-            >
-              Create Account
-            </Button>
-          </form>
-        </CardContent>
-
-        <CardFooter className="justify-center border-t border-border">
-          <p className="text-[13px] text-muted-foreground">
-            Already have an account?{" "}
-            <Link
-              href="/auth/login"
-              className="text-xs font-medium text-primary hover:underline"
-            >
-              Log in
-            </Link>
-          </p>
-        </CardFooter>
-      </Card>
+                Log in
+              </Link>
+            </p>
+          </CardFooter>
+        </Card>
+      </div>
     </div>
   );
 }

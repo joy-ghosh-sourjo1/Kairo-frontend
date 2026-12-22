@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowLeft, CheckSquare, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,6 +16,17 @@ import { Label } from "@/components/ui/label";
 import { ThemeToggle } from "../_components/theme-toggle";
 
 export default function ForgotPasswordPage() {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const payload = {
+      email: String(formData.get("email") ?? "").trim(),
+    };
+
+    // TODO: Call forgot password API with payload
+    console.log("Forgot password submit:", payload);
+  }
+
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-8 sm:p-6 bg-background text-foreground">
       {/* Theme Toggle */}
@@ -47,7 +60,7 @@ export default function ForgotPasswordPage() {
         </CardHeader>
 
         <CardContent>
-          <form className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
               <Label
                 htmlFor="forgot-email"
@@ -60,6 +73,7 @@ export default function ForgotPasswordPage() {
               </Label>
               <Input
                 id="forgot-email"
+                name="email"
                 type="email"
                 required
                 placeholder="Enter your email"

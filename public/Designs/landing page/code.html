@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kairo — Assign tasks. Track progress. Get things done.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'priority-high': '#DC2626',
+        'priority-medium': '#D97706',
+        'priority-low': '#2563EB',
+        'status-done': '#16A34A',
+        'light-background': '#F7F8FA',
+        'light-on-background': '#111827',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111827',
+        'light-surface-subtle': '#F3F4F6',
+        'light-on-surface-subtle': '#374151',
+        'light-on-surface-muted': '#6B7280',
+        'light-border': '#E5E7EB',
+        'light-primary': '#4F46E5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#4338CA',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#3730A3',
+        'light-danger': '#DC2626',
+        'light-on-danger': '#FFFFFF',
+        'light-danger-container': '#FEF2F2',
+        'light-on-danger-container': '#B91C1C',
+        'light-warning-container': '#FFFBEB',
+        'light-on-warning-container': '#B45309',
+        'light-info-container': '#EFF6FF',
+        'light-on-info-container': '#1D4ED8',
+        'light-success-container': '#F0FDF4',
+        'light-on-success-container': '#15803D',
+        'light-neutral-container': '#F3F4F6',
+        'light-on-neutral-container': '#4B5563',
+        'dark-background': '#0B0F17',
+        'dark-on-background': '#F9FAFB',
+        'dark-surface': '#111827',
+        'dark-on-surface': '#F9FAFB',
+        'dark-surface-subtle': '#1F2937',
+        'dark-on-surface-subtle': '#E5E7EB',
+        'dark-on-surface-muted': '#9CA3AF',
+        'dark-border': '#1F2937',
+        'dark-primary': '#4F46E5',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-hover': '#6366F1',
+        'dark-primary-container': '#1E1B4B',
+        'dark-on-primary-container': '#C7D2FE',
+        'dark-danger': '#DC2626',
+        'dark-on-danger': '#FFFFFF',
+        'dark-danger-container': '#450A0A',
+        'dark-on-danger-container': '#FCA5A5',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FCD34D',
+        'dark-info-container': '#172554',
+        'dark-on-info-container': '#93C5FD',
+        'dark-success-container': '#052E16',
+        'dark-on-success-container': '#86EFAC',
+        'dark-neutral-container': '#1F2937',
+        'dark-on-neutral-container': '#D1D5DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+
+  <!-- 1. Sticky Navbar -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-border">
+    <div class="max-w-7xl mx-auto px-md md:px-lg h-16 flex items-center justify-between gap-md">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-sm shrink-0">
+        <div class="w-8 h-8 rounded bg-light-primary flex items-center justify-center text-light-on-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">check_box</span>
+        </div>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Kairo</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-xl">
+        <a href="#features" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-subtle hover:text-light-on-surface transition-colors">Features</a>
+        <a href="#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-subtle hover:text-light-on-surface transition-colors">How It Works</a>
+        <a href="#roles" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-subtle hover:text-light-on-surface transition-colors">Roles</a>
+      </nav>
+
+      <!-- Desktop Auth Actions -->
+      <div class="hidden md:flex items-center gap-sm">
+        <a href="../login/Login.html" class="px-md py-sm rounded text-light-on-surface-subtle hover:text-light-on-surface hover:bg-light-surface-subtle transition-colors">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Log In</span>
+        </a>
+        <a data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="../register/Register.html" class="px-md py-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover transition-colors">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu(this)" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-subtle hover:bg-light-surface-subtle">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" hidden class="md:hidden border-t border-light-border bg-light-surface px-md py-md flex flex-col gap-sm">
+      <a href="#features" class="px-sm py-xs rounded text-light-on-surface-subtle hover:bg-light-surface-subtle"><span data-design-text-token="label-lg" class="font-label text-label-lg">Features</span></a>
+      <a href="#how-it-works" class="px-sm py-xs rounded text-light-on-surface-subtle hover:bg-light-surface-subtle"><span data-design-text-token="label-lg" class="font-label text-label-lg">How It Works</span></a>
+      <a href="#roles" class="px-sm py-xs rounded text-light-on-surface-subtle hover:bg-light-surface-subtle"><span data-design-text-token="label-lg" class="font-label text-label-lg">Roles</span></a>
+      <div class="pt-sm mt-xs border-t border-light-border flex flex-col gap-sm">
+        <a href="../login/Login.html" class="w-full text-center px-md py-sm rounded border border-light-border text-light-on-surface"><span data-design-text-token="label-lg" class="font-label text-label-lg">Log In</span></a>
+        <a href="../register/Register.html" class="w-full text-center px-md py-sm rounded bg-light-primary text-light-on-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section class="py-2xl px-md md:px-lg">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-5 flex flex-col gap-lg">
+          <div class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container w-fit">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Calm task operations for modern teams</span>
+          </div>
+
+          <h1 data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface text-balance">
+            Assign tasks. Track progress. Get things done.
+          </h1>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty max-w-prose">
+            A clear, structured workspace where team leads delegate priorities, track deadlines, and receive completion proof without noisy chat threads.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-sm pt-xs">
+            <a href="../register/Register.html" class="inline-flex items-center justify-center gap-xs px-lg py-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover transition-colors">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#how-it-works" class="inline-flex items-center justify-center gap-xs px-lg py-sm rounded bg-light-surface text-light-on-surface border border-light-border hover:bg-light-surface-subtle transition-colors">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">See How It Works</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Product Mockup with soft indigo tint -->
+        <div class="lg:col-span-7">
+          <div class="p-md md:p-lg rounded-lg bg-light-primary-container border border-light-border">
+            <div class="bg-light-surface border border-light-border rounded-lg shadow-sm overflow-hidden">
+              <!-- Mockup Top Bar -->
+              <div class="px-md py-sm border-b border-light-border flex items-center justify-between bg-light-surface">
+                <div class="flex items-center gap-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-border"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">My Team — Active Tasks</span>
+                </div>
+                <span class="px-sm py-xs rounded bg-light-primary text-light-on-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">+ Add Task</span>
+                </span>
+              </div>
+              <!-- Mockup Task Table -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-subtle border-b border-light-border">
+                    <tr>
+                      <th scope="col" class="px-md py-sm text-light-on-surface-subtle"><span data-design-text-token="label-md" class="font-label text-label-md">Task</span></th>
+                      <th scope="col" class="px-md py-sm text-light-on-surface-subtle"><span data-design-text-token="label-md" class="font-label text-label-md">Assignee</span></th>
+                      <th scope="col" class="px-md py-sm text-light-on-surface-subtle"><span data-design-text-token="label-md" class="font-label text-label-md">Priority</span></th>
+                      <th scope="col" class="px-md py-sm text-light-on-surface-subtle"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-border">
+                    <tr>
+                      <td class="px-md py-sm text-light-on-surface"><span data-design-text-token="label-md" class="font-label text-label-md">Audit Q4 API rate limits</span></td>
+                      <td class="px-md py-sm text-light-on-surface-muted"><span data-design-text-token="body-sm" class="font-body text-body-sm">Marcus Chen</span></td>
+                      <td class="px-md py-sm"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-danger-container text-light-on-danger-container"><span class="w-1.5 h-1.5 rounded-full bg-priority-high"></span><span data-design-text-token="label-md" class="font-label text-label-md">High</span></span></td>
+                      <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container"><span data-design-text-token="label-md" class="font-label text-label-md">In Progress</span></span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-md py-sm text-light-on-surface"><span data-design-text-token="label-md" class="font-label text-label-md">Landing page update</span></td>
+                      <td class="px-md py-sm text-light-on-surface-muted"><span data-design-text-token="body-sm" class="font-body text-body-sm">Rahim Hasan</span></td>
+                      <td class="px-md py-sm"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container"><span class="w-1.5 h-1.5 rounded-full bg-priority-medium"></span><span data-design-text-token="label-md" class="font-label text-label-md">Medium</span></span></td>
+                      <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container"><span data-design-text-token="label-md" class="font-label text-label-md">Done</span></span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-md py-sm text-light-on-surface"><span data-design-text-token="label-md" class="font-label text-label-md">Migrate billing webhooks</span></td>
+                      <td class="px-md py-sm text-light-on-surface-muted"><span data-design-text-token="body-sm" class="font-body text-body-sm">Karim Rahman</span></td>
+                      <td class="px-md py-sm"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-info-container text-light-on-info-container"><span class="w-1.5 h-1.5 rounded-full bg-priority-low"></span><span data-design-text-token="label-md" class="font-label text-label-md">Low</span></span></td>
+                      <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-light-neutral-container text-light-on-neutral-container"><span data-design-text-token="label-md" class="font-label text-label-md">To Do</span></span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-md py-sm text-light-on-surface"><span data-design-text-token="label-md" class="font-label text-label-md">Finalize SSO SAML metadata</span></td>
+                      <td class="px-md py-sm text-light-on-surface-muted"><span data-design-text-token="body-sm" class="font-body text-body-sm">Sofia Patel</span></td>
+                      <td class="px-md py-sm"><span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-danger-container text-light-on-danger-container"><span class="w-1.5 h-1.5 rounded-full bg-priority-high"></span><span data-design-text-token="label-md" class="font-label text-label-md">High</span></span></td>
+                      <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-light-danger-container text-light-on-danger-container"><span data-design-text-token="label-md" class="font-label text-label-md">Overdue</span></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Features (3x2 Grid) -->
+    <section id="features" class="py-2xl px-md md:px-lg bg-light-surface border-y border-light-border">
+      <div class="max-w-7xl mx-auto flex flex-col gap-xl">
+        <div class="max-w-xl flex flex-col gap-sm">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Everything your team needs to stay aligned</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+            Built for clarity without bloated dashboards. Every feature maps directly to daily execution.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+          <!-- Feature 1 -->
+          <div class="bg-light-background border border-light-border rounded-lg p-lg flex flex-col gap-sm hover:-translate-y-0.5 transition-transform duration-state-change">
+            <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">assignment_ind</span>
+            </span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Task assignment</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+              Delegate tasks to specific teammates with clear descriptions and single-owner accountability.
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="bg-light-background border border-light-border rounded-lg p-lg flex flex-col gap-sm hover:-translate-y-0.5 transition-transform duration-state-change">
+            <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">flag</span>
+            </span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Priority and due dates</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+              Highlight urgent deliverables with High, Medium, and Low priority pills and firm due dates.
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="bg-light-background border border-light-border rounded-lg p-lg flex flex-col gap-sm hover:-translate-y-0.5 transition-transform duration-state-change">
+            <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">donut_large</span>
+            </span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Status tracking</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+              Monitor progress across To Do, In Progress, Done, and Overdue states in real time.
+            </p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="bg-light-background border border-light-border rounded-lg p-lg flex flex-col gap-sm hover:-translate-y-0.5 transition-transform duration-state-change">
+            <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>
+            </span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Reminders</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+              Schedule custom date and time nudges directly from any task row so deadlines never slip.
+            </p>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="bg-light-background border border-light-border rounded-lg p-lg flex flex-col gap-sm hover:-translate-y-0.5 transition-transform duration-state-change">
+            <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">group</span>
+            </span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Team management</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+              Add team members with photos and designations, and organize them by department.
+            </p>
+          </div>
+
+          <!-- Feature 6 -->
+          <div class="bg-light-background border border-light-border rounded-lg p-lg flex flex-col gap-sm hover:-translate-y-0.5 transition-transform duration-state-change">
+            <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">upload_file</span>
+            </span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Document upload on completion</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+              Require or attach supporting files and deliverables when a member marks a task complete.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How It Works (3 Steps with Connecting Line) -->
+    <section id="how-it-works" class="py-2xl px-md md:px-lg">
+      <div class="max-w-7xl mx-auto flex flex-col gap-xl">
+        <div class="max-w-xl flex flex-col gap-sm">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">How it works</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+            Go from setup to completed deliverables in three straightforward steps.
+          </p>
+        </div>
+
+        <div class="relative grid grid-cols-1 md:grid-cols-3 gap-lg">
+          <!-- Horizontal connecting line (Desktop) -->
+          <div class="hidden md:block absolute top-5 left-12 right-12 h-px bg-light-border" aria-hidden="true"></div>
+
+          <!-- Step 1 -->
+          <div class="relative flex flex-col gap-sm bg-light-surface border border-light-border rounded-lg p-lg">
+            <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md z-10">1</div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface mt-xs">Add your team members</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+              Invite teammates with their name, email, and department role so they’re ready for task assignments.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="relative flex flex-col gap-sm bg-light-surface border border-light-border rounded-lg p-lg">
+            <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md z-10">2</div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface mt-xs">Assign tasks with priority and due date</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+              Set clear expectations with High, Medium, or Low priority, deadlines, and optional reminders.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="relative flex flex-col gap-sm bg-light-surface border border-light-border rounded-lg p-lg">
+            <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md z-10">3</div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface mt-xs">Members complete tasks from an email link, no login needed</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+              Assignees open their secure email link, upload completion documents, and mark work Done in one click.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Built for your organization (Hierarchy Visual) -->
+    <section id="roles" class="py-2xl px-md md:px-lg bg-light-surface border-t border-light-border">
+      <div class="max-w-7xl mx-auto flex flex-col gap-xl">
+        <div class="max-w-xl flex flex-col gap-sm">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Built for your organization</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+            Clear delegation from leadership down to department heads and individual contributors.
+          </p>
+        </div>
+
+        <div class="bg-light-background border border-light-border rounded-lg p-lg md:p-xl flex flex-col items-center gap-lg">
+          <!-- Top Head -->
+          <div class="w-full max-w-xs bg-light-surface border border-light-primary/40 rounded-lg p-md text-center flex flex-col items-center gap-xs shadow-sm">
+            <span class="px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Top Head</span>
+            </span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Organization Lead</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Assigns cross-team goals &amp; monitors overall progress</p>
+          </div>
+
+          <!-- Connector -->
+          <div class="w-px h-6 bg-light-border" aria-hidden="true"></div>
+
+          <!-- Department Heads -->
+          <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-md">
+            <div class="bg-light-surface border border-light-border rounded-lg p-md flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Marketing Head</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Assigns campaign tasks &amp; reviews launch assets</p>
+              <div class="mt-sm pt-sm border-t border-light-border flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Members</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Complete &amp; upload docs</span>
+              </div>
+            </div>
+
+            <div class="bg-light-surface border border-light-border rounded-lg p-md flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Development Head</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Assigns sprint deliverables &amp; tracks blockers</p>
+              <div class="mt-sm pt-sm border-t border-light-border flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Members</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Complete &amp; upload docs</span>
+              </div>
+            </div>
+
+            <div class="bg-light-surface border border-light-border rounded-lg p-md flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Deployment / Support Head</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Assigns release checks &amp; customer escalations</p>
+              <div class="mt-sm pt-sm border-t border-light-border flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Members</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Complete &amp; upload docs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Final CTA Band -->
+    <section class="py-2xl px-md md:px-lg bg-light-primary text-light-on-primary">
+      <div class="max-w-4xl mx-auto text-center flex flex-col items-center gap-lg">
+        <h2 data-design-text-token="display-md" class="font-headline text-display-md text-light-on-primary text-balance">
+          Ready to organize your team’s work?
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary/90 max-w-lg">
+          Set up your workspace in under two minutes and give your team a calmer way to ship.
+        </p>
+        <a href="../register/Register.html" class="inline-flex items-center justify-center px-lg py-sm rounded bg-light-surface text-light-primary hover:bg-light-background transition-colors">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="bg-light-surface border-t border-light-border py-xl px-md md:px-lg">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-xl">
+      <div class="flex flex-col gap-sm">
+        <div class="flex items-center gap-sm">
+          <div class="w-7 h-7 rounded bg-light-primary flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">check_box</span>
+          </div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Kairo</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">
+          Calm, structured task management for modern teams.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-xs">Product</span>
+        <a href="#features" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted hover:text-light-on-surface">Features</a>
+        <a href="#how-it-works" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted hover:text-light-on-surface">How It Works</a>
+        <a href="#roles" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted hover:text-light-on-surface">Organization Roles</a>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-xs">Account</span>
+        <a href="../login/Login.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted hover:text-light-on-surface">Log In</a>
+        <a href="../register/Register.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted hover:text-light-on-surface">Create Account</a>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-xs">Legal</span>
+        <a href="#" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted hover:text-light-on-surface">Privacy Policy</a>
+        <a href="#" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted hover:text-light-on-surface">Terms of Service</a>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-xl pt-lg border-t border-light-border flex flex-wrap items-center justify-between gap-md">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">© 2026 Kairo. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu(btn) {
+      const menu = document.getElementById('mobile-menu');
+      const isHidden = menu.hidden;
+      menu.hidden = !isHidden;
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    }
+  </script>
+
+
+</body></html>

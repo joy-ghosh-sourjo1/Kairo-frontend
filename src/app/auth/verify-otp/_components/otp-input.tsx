@@ -1,17 +1,23 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 
 const OTP_LENGTH = 6;
 
 export function OtpInput() {
   const inputsRef = useRef<Array<HTMLInputElement | null>>([]);
+  const [otp, setOtp] = useState("");
+
+  function syncOtp() {
+    setOtp(inputsRef.current.map((el) => el?.value ?? "").join(""));
+  }
 
   function handleChange(index: number, value: string) {
     const digit = value.replace(/[^0-9]/g, "").slice(0, 1);
     const input = inputsRef.current[index];
     if (input) input.value = digit;
+    syncOtp();
     if (digit && index < OTP_LENGTH - 1) {
       inputsRef.current[index + 1]?.focus();
     }
@@ -32,6 +38,7 @@ export function OtpInput() {
       role="group"
       aria-label="6-digit verification code"
     >
+      <input type="hidden" name="otp" value={otp} />
       {Array.from({ length: OTP_LENGTH }).map((_, index) => (
         <Input
           key={index}

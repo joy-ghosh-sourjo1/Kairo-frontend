@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowLeft, CheckSquare, KeyRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,6 +16,18 @@ import { PasswordInput } from "../_components/password-input";
 import { ThemeToggle } from "../_components/theme-toggle";
 
 export default function ResetPasswordPage() {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const payload = {
+      newPassword: String(formData.get("newPassword") ?? ""),
+      confirmPassword: String(formData.get("confirmPassword") ?? ""),
+    };
+
+    // TODO: Call reset password API with payload
+    console.log("Reset password submit:", payload);
+  }
+
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-8 sm:p-6 bg-background text-foreground">
       {/* Theme Toggle */}
@@ -46,7 +60,7 @@ export default function ResetPasswordPage() {
         </CardHeader>
 
         <CardContent>
-          <form className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
               <Label
                 htmlFor="new-password"
@@ -59,6 +73,7 @@ export default function ResetPasswordPage() {
               </Label>
               <PasswordInput
                 id="new-password"
+                name="newPassword"
                 required
                 placeholder="At least 8 characters"
               />
@@ -87,6 +102,7 @@ export default function ResetPasswordPage() {
               </Label>
               <PasswordInput
                 id="confirm-password"
+                name="confirmPassword"
                 required
                 placeholder="Re-enter your new password"
               />
