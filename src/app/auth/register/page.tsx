@@ -29,17 +29,31 @@ import { ThemeToggle } from "../_components/theme-toggle";
 import { AuthApi } from "@/lib/api/authApi";
 import { useAuth } from "@/lib/auth/authProvider";
 import { getErrorMessage } from "@/lib/apiClient";
+import { userSchema } from "@/Schema/user.schema";
+import { useMutation } from "@tanstack/react-query";
 
 export default function RegisterPage() {
   const router = useRouter();
   const { refetchUser } = useAuth();
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
+  const {
+    mutate: registerUser,
+    isPending,
+    error,
+  } = useMutation({
+    mutationFn: (payload: any) => AuthApi.register(payload),
+    onSuccess: async () => {
+      toast.success("Account created successfully!");
+      await refetchUser();
+      router.push("/auth/verify-otp"); // ba je page e redirect koren
+    },
+    onError: (err) => {
+      toast.error(getErrorMessage(err));
+    },
+  });
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setError(null);
-    setLoading(true);
     const formData = new FormData(e.currentTarget);
     const payload = {
       name: String(formData.get("name") ?? "").trim(),
@@ -48,21 +62,27 @@ export default function RegisterPage() {
       dept: String(formData.get("dept") ?? "").trim(),
       password: String(formData.get("password") ?? ""),
     };
-
-    try {
-      await AuthApi.register(payload);
-      await refetchUser();
-      toast.success("Account created successfully", {
-        description: "Welcome to Kairo. You are now signed in.",
-      });
-      router.replace("/dashboard");
-    } catch (err) {
-      const message = getErrorMessage(err, "Unable to create account");
-      setError(message);
-      toast.error(message);
-    } finally {
-      setLoading(false);
+    const results = userSchema.safeParse(payload);
+    if (!results.success) {
+      toast(results.error.issues[0]?.message ?? "Invalid Input");
+      return
     }
+    registerUser(results?.data);
+    // try {
+    //   await AuthApi.register(payload);
+    //   await refetchUser();
+    //   toast.success("Account created successfully", {
+    //     description: "Welcome to Kairo. You are now signed in.",
+    //   });
+    //   router.replace("/dashboard");
+    // } catch (err) {
+    //   const message = getErrorMessage(err, "Unable to create account");
+    //   setError(message);
+    //   toast.error(message);
+    // } finally {
+    //   setLoading(false);
+    // }
+    // console.log("Registering user:",payload);
   }
 
   return (
@@ -115,7 +135,7 @@ export default function RegisterPage() {
                     className="mt-0.5 size-4 shrink-0"
                     aria-hidden="true"
                   />
-                  <span>{error}</span>
+                  <span>{getErrorMessage(error)}</span>
                 </div>
               )}
 
@@ -142,7 +162,7 @@ export default function RegisterPage() {
                     required
                     disabled={loading}
                     placeholder="Enter your full name"
-                    onChange={() => error && setError(null)}
+                    // onChange={() => error && error(null)}
                     className="h-10 rounded-lg border border-input bg-background py-2 pl-9 pr-3 text-sm transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
                   />
                 </div>
@@ -171,7 +191,7 @@ export default function RegisterPage() {
                     required
                     disabled={loading}
                     placeholder="name@company.com"
-                    onChange={() => error && setError(null)}
+                    // onChange={() => error && setError(null)}
                     className="h-10 rounded-lg border border-input bg-background py-2 pl-9 pr-3 text-sm transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
                   />
                 </div>
@@ -203,7 +223,7 @@ export default function RegisterPage() {
 
               <div className="flex flex-col gap-1.5">
                 <Label
-                  htmlFor="reg-department"
+                  htmlFor="dept"
                   className="text-xs font-medium normal-case tracking-normal text-foreground"
                 >
                   Department{" "}
@@ -214,7 +234,7 @@ export default function RegisterPage() {
                     aria-hidden="true"
                   />
                   <Input
-                    id="reg-department"
+                    id="dept"
                     name="dept"
                     type="text"
                     disabled={loading}
@@ -247,13 +267,15 @@ export default function RegisterPage() {
 
               <Button
                 type="submit"
-                disabled={loading}
+                disabled={isPending}
                 className="mt-1 h-10 w-full gap-2 rounded-lg bg-primary text-sm font-medium normal-case tracking-normal text-primary-foreground shadow-xs transition-colors hover:bg-primary/90"
               >
-                {loading && (
+                {isPending && (
                   <Loader2 className="size-4 animate-spin" aria-hidden="true" />
                 )}
-                <span>{loading ? "Creating account..." : "Create Account"}</span>
+                <span>
+                  {loading ? "Creating account..." : "Create Account"}
+                </span>
               </Button>
             </form>
           </CardContent>

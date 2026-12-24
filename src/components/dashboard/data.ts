@@ -5,13 +5,17 @@ export type TaskScope = "assigned" | "created";
 
 export interface TeamMember {
   id: string;
+  uuid?: string;
   srNo: string;
   name: string;
   initials: string;
   email: string;
+  phoneNumber?: string;
+  photoUrl?: string;
   designation: string;
   department: string;
   isActive: boolean;
+  hasDashboardAccess?: boolean;
   createdAt: string;
   completion: number;
   avatarClass: string;
@@ -51,13 +55,17 @@ export interface ActivityItem {
 
 export const CURRENT_USER: TeamMember = {
   id: "elena",
+  uuid: "550e8400-e29b-41d4-a716-446655440000",
   srNo: "01",
   name: "Elena Lin",
   initials: "EL",
   email: "elena@kairo.app",
+  phoneNumber: "+880 1711-000000",
+  photoUrl: "",
   designation: "Engineering Lead",
   department: "Development",
   isActive: true,
+  hasDashboardAccess: true,
   createdAt: "Nov 12, 2026",
   completion: 82,
   avatarClass: "bg-primary/10 text-primary",

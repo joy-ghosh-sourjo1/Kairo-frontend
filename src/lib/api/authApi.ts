@@ -2,15 +2,12 @@ import api from "../apiClient"
 export type UserRepoTp = {
     name: string,
     email: string,
-    password: string,
-    phone?: string,
-    photo_url?: string | null,
+    phone_number?: string,
     dept?: string,
+    password: string,
 }
 
 
-
-const LOGOUT_ENDPOINT: string | null = null;
 
 export const AuthApi = {
     login: async (payload: { email: string, password: string }) => {
