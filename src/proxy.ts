@@ -20,7 +20,7 @@ const SESSION_COOKIE_NAMES = [
   "auth_token",
 ].filter((name): name is string => Boolean(name));
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API_URL = process.env.BACKEND_URL || "http://localhost:8000";
 
 function hasSessionCookie(request: NextRequest): boolean {
   return SESSION_COOKIE_NAMES.some((name) => Boolean(request.cookies.get(name)?.value));
