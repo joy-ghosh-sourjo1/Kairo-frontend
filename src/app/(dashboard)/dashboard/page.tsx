@@ -397,7 +397,7 @@ export default function HomePage() {
             </CardContent>
           </Card>
 
-          <Card className="rounded-xl border border-border bg-card py-4 shadow-none ring-0 [--card-spacing:--spacing(4)]">
+          {/* <Card className="rounded-xl border border-border bg-card py-4 shadow-none ring-0 [--card-spacing:--spacing(4)]">
             <CardHeader className="flex flex-row items-center justify-between border-b border-border pb-3">
               <CardTitle className="font-sans text-base font-semibold normal-case tracking-normal">
                 Reminders
@@ -435,12 +435,12 @@ export default function HomePage() {
                 );
               })}
             </CardContent>
-          </Card>
+          </Card> */}
         </div>
       </section>
 
       {/* Section 3: Team Overview + Recent Activity */}
-      <section className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+      {/* <section className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
         <Card className="rounded-xl border border-border bg-card py-4 shadow-none ring-0 [--card-spacing:--spacing(4)]">
           <CardHeader className="flex flex-row items-center justify-between border-b border-border pb-3">
             <CardTitle className="font-sans text-base font-semibold normal-case tracking-normal">
@@ -542,7 +542,7 @@ export default function HomePage() {
             </ol>
           </CardContent>
         </Card>
-      </section>
+      </section> */}
     </div>
   );
 }

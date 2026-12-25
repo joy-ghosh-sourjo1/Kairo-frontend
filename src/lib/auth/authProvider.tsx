@@ -16,13 +16,13 @@ type User = {
 type AuthContextType = {
   user: User;
   loading: boolean;
-  refetchUser: () => Promise<void>;
+  refeUserData: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
   loading: true,
-  refetchUser: async () => { },
+  refeUserData: async () => { },
 });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -31,7 +31,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User>(null);
   const [loading, setLoading] = useState(true);
 
-  async function fetchUser() {
+  async function refeUserData() {
     try {
       const data = await AuthApi.getMe();
       setUser(data?.data ?? null);
@@ -43,7 +43,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
-    fetchUser();
+    refeUserData();
   }, []);
   useEffect(() => {
     if (loading) return;
@@ -54,7 +54,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [user, loading, pathname, router]);
 
   return (
-    <AuthContext.Provider value={{ user, loading, refetchUser: fetchUser }}>
+    <AuthContext.Provider value={{ user, loading, refeUserData: refeUserData }}>
       {children}
     </AuthContext.Provider>
   );

@@ -32,7 +32,7 @@ export default function ProfilePage() {
   const [dept, setDept] = useState(CURRENT_USER.department);
   const [photoUrl, setPhotoUrl] = useState(CURRENT_USER.photoUrl ?? "");
 
-  const handlePhotoFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePhotoFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const previewUrl = URL.createObjectURL(file);

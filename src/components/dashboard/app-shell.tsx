@@ -62,7 +62,7 @@ const PAGE_TITLES: Record<string, string> = {
 };
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const { user, refetchUser } = useAuth();
+  const { user, refeUserData } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
   const pageTitle = PAGE_TITLES[pathname] ?? "Kairo";
@@ -70,9 +70,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   async function handleLogout() {
     try {
       await AuthApi.logout();
-      await refetchUser();
+      await refeUserData();
       toast.success("Signed out successfully");
-      router.replace("/auth/login");
+      window.location.href = "/auth/login";
     } catch (err) {
       toast.error(getErrorMessage(err, "Unable to sign out"));
     }
@@ -229,13 +229,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   <User className="size-3.5" aria-hidden="true" />
                   Profile
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="rounded-md text-xs normal-case tracking-normal"
-                  onClick={() => toast.info("Workspace settings coming soon")}
-                >
-                  <Settings className="size-3.5" aria-hidden="true" />
-                  Settings
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
@@ -29,24 +28,25 @@ import { ThemeToggle } from "../_components/theme-toggle";
 import { AuthApi } from "@/lib/api/authApi";
 import { useAuth } from "@/lib/auth/authProvider";
 import { getErrorMessage } from "@/lib/apiClient";
-import { userSchema } from "@/Schema/user.schema";
+import { SignUpUserSchema } from "@/Schema/user.schema";
 import { useMutation } from "@tanstack/react-query";
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { refetchUser } = useAuth();
-  const [loading, setLoading] = useState(false);
-
+  const { refeUserData } = useAuth();
   const {
     mutate: registerUser,
     isPending,
+    isError,
     error,
   } = useMutation({
     mutationFn: (payload: any) => AuthApi.register(payload),
     onSuccess: async () => {
-      toast.success("Account created successfully!");
-      await refetchUser();
-      router.push("/auth/verify-otp"); // ba je page e redirect koren
+      toast.success("Account created successfully!", {
+        description: "Welcome to Kairo workspace.",
+      });
+      await refeUserData();
+      router.push("/dashboard");
     },
     onError: (err) => {
       toast.error(getErrorMessage(err));
@@ -62,27 +62,12 @@ export default function RegisterPage() {
       dept: String(formData.get("dept") ?? "").trim(),
       password: String(formData.get("password") ?? ""),
     };
-    const results = userSchema.safeParse(payload);
+    const results = SignUpUserSchema.safeParse(payload);
     if (!results.success) {
       toast(results.error.issues[0]?.message ?? "Invalid Input");
-      return
+      return;
     }
     registerUser(results?.data);
-    // try {
-    //   await AuthApi.register(payload);
-    //   await refetchUser();
-    //   toast.success("Account created successfully", {
-    //     description: "Welcome to Kairo. You are now signed in.",
-    //   });
-    //   router.replace("/dashboard");
-    // } catch (err) {
-    //   const message = getErrorMessage(err, "Unable to create account");
-    //   setError(message);
-    //   toast.error(message);
-    // } finally {
-    //   setLoading(false);
-    // }
-    // console.log("Registering user:",payload);
   }
 
   return (
@@ -160,7 +145,7 @@ export default function RegisterPage() {
                     type="text"
                     autoComplete="name"
                     required
-                    disabled={loading}
+                    disabled={isPending}
                     placeholder="Enter your full name"
                     // onChange={() => error && error(null)}
                     className="h-10 rounded-lg border border-input bg-background py-2 pl-9 pr-3 text-sm transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
@@ -189,7 +174,7 @@ export default function RegisterPage() {
                     type="email"
                     autoComplete="email"
                     required
-                    disabled={loading}
+                    disabled={isPending}
                     placeholder="name@company.com"
                     // onChange={() => error && setError(null)}
                     className="h-10 rounded-lg border border-input bg-background py-2 pl-9 pr-3 text-sm transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
@@ -214,7 +199,7 @@ export default function RegisterPage() {
                     name="phone_number"
                     type="tel"
                     autoComplete="tel"
-                    disabled={loading}
+                    disabled={isPending}
                     placeholder="Enter your phone number"
                     className="h-10 rounded-lg border border-input bg-background py-2 pl-9 pr-3 text-sm transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
                   />
@@ -237,7 +222,7 @@ export default function RegisterPage() {
                     id="dept"
                     name="dept"
                     type="text"
-                    disabled={loading}
+                    disabled={isPending}
                     placeholder="e.g. Engineering, Marketing"
                     className="h-10 rounded-lg border border-input bg-background py-2 pl-9 pr-3 text-sm transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
                   />
@@ -259,7 +244,7 @@ export default function RegisterPage() {
                   name="password"
                   autoComplete="new-password"
                   required
-                  disabled={loading}
+                  disabled={isPending}
                   showIcon
                   placeholder="At least 8 characters"
                 />
@@ -274,7 +259,7 @@ export default function RegisterPage() {
                   <Loader2 className="size-4 animate-spin" aria-hidden="true" />
                 )}
                 <span>
-                  {loading ? "Creating account..." : "Create Account"}
+                  {isPending ? "Creating account..." : "Create Account"}
                 </span>
               </Button>
             </form>

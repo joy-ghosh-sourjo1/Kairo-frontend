@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const userSchema = z.object({
+export const SignUpUserSchema = z.object({
   name: z
     .string({ error: "Name is required" })
     .trim()
@@ -24,4 +24,10 @@ export const userSchema = z.object({
     .string({ error: "Password is required" })
     .trim()
     .min(6, "Password must be at least 6 characters long"),
+});
+
+
+export const SignInUserSchema = z.object({
+  email: z.string({ error: "Email is required" }).trim().email("Please enter a valid email address"),
+  password: z.string({ error: "Password is required" }).trim().min(6, "Password must be at least 6 characters long")
 });

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertCircle, CheckSquare, Loader2, Mail } from "lucide-react";
 import { toast } from "sonner";
@@ -21,37 +20,58 @@ import { ThemeToggle } from "../_components/theme-toggle";
 import { AuthApi } from "@/lib/api/authApi";
 import { useAuth } from "@/lib/auth/authProvider";
 import { getErrorMessage } from "@/lib/apiClient";
+import { useMutation } from "@tanstack/react-query";
+import { SignInUserSchema } from "@/Schema/user.schema";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { refetchUser } = useAuth();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
+  const { refeUserData } = useAuth();
+  // const [loading, setLoading] = useState(false);
+  // const [error, setError] = useState<string | null>(null);
+  const {
+      mutate: loginUser,
+      isPending,
+      error
+    } = useMutation({
+      mutationFn: (payload: any) => AuthApi.login(payload),
+      onSuccess: async () => {
+        toast.success("Logged in successfully", {
+        description: "Welcome back to your Kairo workspace.",
+      });
+      await refeUserData(),
+      router.push("/dashboard")
+      },
+      onError: async (err)=>{
+        toast.error(getErrorMessage(err))
+      }
+    })
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setError(null);
-    setLoading(true);
     const formData = new FormData(e.currentTarget);
     const payload = {
       email: String(formData.get("email") ?? "").trim(),
       password: String(formData.get("password") ?? ""),
     };
-
-    try {
-      await AuthApi.login(payload);
-      await refetchUser();
-      toast.success("Logged in successfully", {
-        description: "Welcome back to your Kairo workspace.",
-      });
-      router.replace("/dashboard");
-    } catch (err: unknown) {
-      const message = getErrorMessage(err, "Invalid email or password");
-      setError(message);
-      toast.error(message);
-    } finally {
-      setLoading(false);
+    const results = SignInUserSchema.safeParse(payload);
+    if (!results.success) {
+      toast(results.error.issues[0]?.message ?? "Invalid Input");
+      return;
     }
+    loginUser(results.data)
+    // try {
+    //   await AuthApi.login(payload);
+    //   await refeUserData();
+    //   toast.success("Logged in successfully", {
+    //     description: "Welcome back to your Kairo workspace.",
+    //   });
+    //   router.replace("/dashboard");
+    // } catch (err: unknown) {
+    //   const message = getErrorMessage(err, "Invalid email or password");
+    //   setError(message);
+    //   toast.error(message);
+    // } finally {
+    //   setLoading(false);
+    // }
   }
 
   return (
@@ -104,7 +124,7 @@ export default function LoginPage() {
                     className="mt-0.5 size-4 shrink-0"
                     aria-hidden="true"
                   />
-                  <span>{error}</span>
+                  <span>{getErrorMessage(error)}</span>
                 </div>
               )}
 
@@ -129,9 +149,8 @@ export default function LoginPage() {
                     type="email"
                     autoComplete="email"
                     required
-                    disabled={loading}
+                    disabled={isPending}
                     placeholder="name@company.com"
-                    onChange={() => error && setError(null)}
                     className="h-10 rounded-lg border border-input bg-background py-2 pl-9 pr-3 text-sm transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
                   />
                 </div>
@@ -160,7 +179,7 @@ export default function LoginPage() {
                   name="password"
                   autoComplete="current-password"
                   required
-                  disabled={loading}
+                  disabled={isPending}
                   showIcon
                   placeholder="Enter your password"
                 />
@@ -168,13 +187,13 @@ export default function LoginPage() {
 
               <Button
                 type="submit"
-                disabled={loading}
+                disabled={isPending}
                 className="mt-1 h-10 w-full gap-2 rounded-lg bg-primary text-sm font-medium normal-case tracking-normal text-primary-foreground shadow-xs transition-colors hover:bg-primary/90"
               >
-                {loading && (
+                {isPending && (
                   <Loader2 className="size-4 animate-spin" aria-hidden="true" />
                 )}
-                <span>{loading ? "Logging in..." : "Log In"}</span>
+                <span>{isPending ? "Logging in..." : "Log In"}</span>
               </Button>
             </form>
           </CardContent>
