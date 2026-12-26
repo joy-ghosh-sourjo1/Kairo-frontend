@@ -21,5 +21,10 @@ export const DashboardApi = {
   addMember : async (payload: any) =>{
     return await api.post("/api/v1/dashboard/add-member", payload)
     .then((res) => res.data);
-  }
+  },
+  editMember: async (managerId: string, payload: unknown) => {
+    return await api
+      .patch(`/api/v1/dashboard/edit-member/${managerId}`, payload)
+      .then((res) => res.data);
+  },
 };

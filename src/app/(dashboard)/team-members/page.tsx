@@ -2,11 +2,12 @@
 
 import * as React from "react";
 import { toast } from "sonner";
-import { AddMemberModal } from "@/components/dashboard/team/member-modal";
+import { AddMember } from "@/components/dashboard/team/add-member";
 import { TeamMemberTable } from "@/components/dashboard/team/member-table";
 import { DashboardApi, type ApiTeamMember } from "@/lib/api/dashboardApi";
 import { getErrorMessage } from "@/lib/apiClient";
 import { useQuery } from "@tanstack/react-query";
+
 
 export default function TeamMembersPage() {
   const {
@@ -15,16 +16,15 @@ export default function TeamMembersPage() {
     isError,
     error,
   } = useQuery({
-    queryKey: ["team-members"], // Ei key diye cache & auto-refresh hobe
+    queryKey: ["team-members"],
     queryFn: async () => {
       const response = await DashboardApi.allMembers();
-      // Backend jodi direct array pathay tahole Array.isArray(response) ? response : []
       return Array.isArray(response?.data)
         ? (response.data as ApiTeamMember[])
         : [];
     },
   });
-
+  
   React.useEffect(() => {
     if (isError) {
       toast.error(getErrorMessage(error, "Failed to load team members"));
@@ -43,7 +43,7 @@ export default function TeamMembersPage() {
           </p>
         </div>
 
-        <AddMemberModal />
+        <AddMember />
       </header>
 
       <TeamMemberTable members={members} loading={isLoading} />

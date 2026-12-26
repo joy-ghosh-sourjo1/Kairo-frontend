@@ -2,37 +2,88 @@
 
 import * as React from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Camera, Loader2, UserPlus, X } from "lucide-react";
+import { Camera, Loader2, Save, X } from "lucide-react";
 import { toast } from "sonner";
 import { AddMemberSchema } from "@/Schema/add-member.schema";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { DashboardApi } from "@/lib/api/dashboardApi";
+import { DashboardApi, type ApiTeamMember } from "@/lib/api/dashboardApi";
 import { getErrorMessage } from "@/lib/apiClient";
+import { useAuth } from "@/lib/auth/authProvider";
 
-interface AddMemberFormProps {
-  onSuccess?: () => void;
-  onCancel?: () => void;
+interface EditMemberProps {
+  member: ApiTeamMember | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSubmit?: (member: ApiTeamMember, payload: FormData) => void;
 }
 
-export function AddMemberForm({ onSuccess, onCancel }: AddMemberFormProps) {
-  const formRef = React.useRef<HTMLFormElement>(null);
+export function EditMember({
+  member,
+  open,
+  onOpenChange,
+  onSubmit,
+}: EditMemberProps) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-h-[90vh] w-full max-w-[calc(100%-2rem)] gap-0 overflow-y-auto rounded-xl border border-border bg-card p-0 shadow-xl sm:max-w-md">
+        <DialogHeader className="border-b border-border px-6 py-4 pr-12">
+          <DialogTitle className="font-sans text-base font-semibold normal-case tracking-normal text-foreground">
+            Edit Member
+          </DialogTitle>
+          <DialogDescription className="text-[13px] text-muted-foreground">
+            Update teammate profile details and active status.
+          </DialogDescription>
+        </DialogHeader>
+
+        {member ? (
+          <div className="p-6">
+            <EditMemberForm
+              key={member.id}
+              member={member}
+              onClose={() => onOpenChange(false)}
+              onSubmit={onSubmit}
+            />
+          </div>
+        ) : null}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+interface EditMemberFormProps {
+  member: ApiTeamMember;
+  onClose: () => void;
+  onSubmit?: (member: ApiTeamMember, payload: FormData) => void;
+}
+
+function EditMemberForm({ member, onClose, onSubmit }: EditMemberFormProps) {
+  const { user } = useAuth()
+  const [photoPreview, setPhotoPreview] = React.useState<string | null>(
+    member.photo_url ?? null
+  );
   const fileInputRef = React.useRef<HTMLInputElement>(null);
-  const [photoPreview, setPhotoPreview] = React.useState<string | null>(null);
   const queryClient = useQueryClient();
 
   React.useEffect(() => {
     return () => {
-      if (photoPreview) {
+      if (photoPreview && photoPreview.startsWith("blob:")) {
         URL.revokeObjectURL(photoPreview);
       }
     };
   }, [photoPreview]);
 
   function clearPhoto() {
-    if (photoPreview) {
+    if (photoPreview && photoPreview.startsWith("blob:")) {
       URL.revokeObjectURL(photoPreview);
     }
     setPhotoPreview(null);
@@ -47,34 +98,38 @@ export function AddMemberForm({ onSuccess, onCancel }: AddMemberFormProps) {
       clearPhoto();
       return;
     }
-    if (photoPreview) {
+    if (photoPreview && photoPreview.startsWith("blob:")) {
       URL.revokeObjectURL(photoPreview);
     }
     setPhotoPreview(URL.createObjectURL(file));
   }
 
-  const { mutate: addMember, isPending } = useMutation({
-    mutationFn: ({ payload }: { payload: FormData; memberName: string }) =>
-      DashboardApi.addMember(payload),
+  const { mutate: editMember, isPending } = useMutation({
+    mutationFn: ({
+      managerId,
+      payload,
+    }: {
+      managerId: string;
+      payload: FormData;
+      memberName: string;
+    }) => DashboardApi.editMember(managerId, payload),
 
     onSuccess: async (_data, variables) => {
-      toast.success("Member added", {
-        description: `${variables.memberName} has been added to your team.`,
+      toast.success("Member updated", {
+        description: `${variables.memberName} has been updated.`,
       });
 
-      formRef.current?.reset();
-      clearPhoto();
-
       await queryClient.invalidateQueries({ queryKey: ["team-members"] });
-      onSuccess?.();
+      onClose();
     },
 
     onError: (error) => {
-      toast.error(getErrorMessage(error, "Unable to add member"));
+      toast.error(getErrorMessage(error, "Unable to update member"));
     },
   });
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+
     event.preventDefault();
     const data = new FormData(event.currentTarget);
 
@@ -93,6 +148,7 @@ export function AddMemberForm({ onSuccess, onCancel }: AddMemberFormProps) {
     }
 
     const formData = new FormData();
+    formData.append("id", String(member.id));
     formData.append("name", parsed.data.name);
     formData.append("email", parsed.data.email);
     formData.append("phone_number", parsed.data.phone_number ?? "");
@@ -105,29 +161,45 @@ export function AddMemberForm({ onSuccess, onCancel }: AddMemberFormProps) {
       formData.append("photo", photo);
     }
 
-    addMember({ payload: formData, memberName: parsed.data.name });
+    if (onSubmit) {
+      onSubmit(member, formData);
+      onClose();
+      return;
+    }
+    if (!user?.id) {
+      return;
+    }
+
+    editMember({
+      managerId: user?.id,
+      payload: formData,
+      memberName: parsed.data.name,
+    });
   }
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       {/* Circular Photo Upload with Preview */}
       <div className="flex items-center gap-4">
         <label
-          htmlFor="add-member-photo"
+          htmlFor={`edit-member-photo-${member.id}`}
           className="relative flex size-16 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-dashed border-border bg-muted/60 transition-colors hover:border-primary"
         >
           {photoPreview ? (
             <img
               src={photoPreview}
-              alt="Member photo preview"
+              alt={`${member.name} photo preview`}
               className="size-full object-cover"
             />
           ) : (
-            <Camera className="size-5 text-muted-foreground" aria-hidden="true" />
+            <Camera
+              className="size-5 text-muted-foreground"
+              aria-hidden="true"
+            />
           )}
           <input
             ref={fileInputRef}
-            id="add-member-photo"
+            id={`edit-member-photo-${member.id}`}
             name="photo"
             type="file"
             accept="image/*"
@@ -161,12 +233,16 @@ export function AddMemberForm({ onSuccess, onCancel }: AddMemberFormProps) {
 
       {/* Name * */}
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="add-member-name" className="text-xs font-medium">
+        <Label
+          htmlFor={`edit-member-name-${member.id}`}
+          className="text-xs font-medium"
+        >
           Name <span className="text-destructive">*</span>
         </Label>
         <Input
-          id="add-member-name"
+          id={`edit-member-name-${member.id}`}
           name="name"
+          defaultValue={member.name}
           required
           disabled={isPending}
           placeholder="e.g. Jordan Rivera"
@@ -176,13 +252,17 @@ export function AddMemberForm({ onSuccess, onCancel }: AddMemberFormProps) {
 
       {/* Email * */}
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="add-member-email" className="text-xs font-medium">
+        <Label
+          htmlFor={`edit-member-email-${member.id}`}
+          className="text-xs font-medium"
+        >
           Email <span className="text-destructive">*</span>
         </Label>
         <Input
-          id="add-member-email"
+          id={`edit-member-email-${member.id}`}
           name="email"
           type="email"
+          defaultValue={member.email}
           required
           disabled={isPending}
           placeholder="jordan@kairo.app"
@@ -193,25 +273,33 @@ export function AddMemberForm({ onSuccess, onCancel }: AddMemberFormProps) {
       {/* Phone & Department */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="add-member-phone" className="text-xs font-medium">
+          <Label
+            htmlFor={`edit-member-phone-${member.id}`}
+            className="text-xs font-medium"
+          >
             Phone
           </Label>
           <Input
-            id="add-member-phone"
+            id={`edit-member-phone-${member.id}`}
             name="phone_number"
             type="tel"
+            defaultValue={member.phone_number ?? ""}
             disabled={isPending}
             placeholder="+1 (555) 000-0000"
             className="h-9"
           />
         </div>
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="add-member-dept" className="text-xs font-medium">
+          <Label
+            htmlFor={`edit-member-dept-${member.id}`}
+            className="text-xs font-medium"
+          >
             Department
           </Label>
           <Input
-            id="add-member-dept"
+            id={`edit-member-dept-${member.id}`}
             name="dept"
+            defaultValue={member.dept ?? ""}
             disabled={isPending}
             placeholder="e.g. Engineering"
             className="h-9"
@@ -221,12 +309,16 @@ export function AddMemberForm({ onSuccess, onCancel }: AddMemberFormProps) {
 
       {/* Designation */}
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="add-member-designation" className="text-xs font-medium">
+        <Label
+          htmlFor={`edit-member-designation-${member.id}`}
+          className="text-xs font-medium"
+        >
           Designation
         </Label>
         <Input
-          id="add-member-designation"
+          id={`edit-member-designation-${member.id}`}
           name="designation"
+          defaultValue={member.designation ?? ""}
           disabled={isPending}
           placeholder="e.g. Product Designer"
           className="h-9"
@@ -243,22 +335,24 @@ export function AddMemberForm({ onSuccess, onCancel }: AddMemberFormProps) {
             Allow this teammate to be assigned tasks
           </span>
         </div>
-        <Switch name="is_active" defaultChecked disabled={isPending} />
+        <Switch
+          name="is_active"
+          defaultChecked={member.is_active}
+          disabled={isPending}
+        />
       </label>
 
       {/* Modal Footer */}
       <div className="-mx-6 -mb-6 mt-2 flex flex-col-reverse gap-2 border-t border-border bg-muted/40 px-6 py-4 sm:flex-row sm:justify-end">
-        {onCancel ? (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onCancel}
-            disabled={isPending}
-            className="w-full sm:w-auto"
-          >
-            Cancel
-          </Button>
-        ) : null}
+        <Button
+          type="button"
+          variant="outline"
+          onClick={onClose}
+          disabled={isPending}
+          className="w-full sm:w-auto"
+        >
+          Cancel
+        </Button>
         <Button
           type="submit"
           disabled={isPending}
@@ -267,9 +361,9 @@ export function AddMemberForm({ onSuccess, onCancel }: AddMemberFormProps) {
           {isPending ? (
             <Loader2 className="size-4 animate-spin" />
           ) : (
-            <UserPlus className="size-4" />
+            <Save className="size-4" />
           )}
-          Add Member
+          Save Changes
         </Button>
       </div>
     </form>
