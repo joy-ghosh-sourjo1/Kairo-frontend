@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Profile",
-  description: "Manage your Kairo account profile, photo, and security settings.",
+  description:
+    "Manage your 3S Softech Ltd. account profile, photo, and security settings.",
 };
 
 export default function ProfileLayout({

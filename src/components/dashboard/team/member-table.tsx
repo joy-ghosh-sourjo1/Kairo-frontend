@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useState } from "react";
 import {
   Mail,
   MoreHorizontal,
@@ -77,22 +77,23 @@ function MemberActionsMenu({ member, onEdit }: MemberActionsMenuProps) {
 interface TeamMemberTableProps {
   members?: ApiTeamMember[];
   loading: boolean;
-  onEditSubmit?: (member: ApiTeamMember, payload: FormData) => void;
+  emptyMessage?: string;
 }
 
 export function TeamMemberTable({
   members = [],
   loading,
-  onEditSubmit,
+  emptyMessage = "No team members yet",
 }: TeamMemberTableProps) {
-  const [editingMember, setEditingMember] =
-    React.useState<ApiTeamMember | null>(null);
+  const [editingMember, setEditingMember] = useState<ApiTeamMember | null>(
+    null
+  );
 
   return (
     <>
       <Card className="overflow-hidden rounded-xl border border-border bg-card py-0 shadow-none ring-0">
         {/* Desktop Table */}
-        <div className="hidden overflow-x-auto md:block">
+        <div className="hidden overflow-x-auto lg:block">
           <Table>
             <TableHeader className="bg-muted/50">
               <TableRow className="border-b border-border hover:bg-transparent">
@@ -135,11 +136,7 @@ export function TeamMemberTable({
                     <div className="flex flex-col items-center justify-center gap-1.5">
                       <Users className="size-6 text-muted-foreground/60" />
                       <p className="text-sm font-medium text-foreground">
-                        No team members yet
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        Click &ldquo;Add Member&rdquo; to invite your first
-                        teammate.
+                        {emptyMessage}
                       </p>
                     </div>
                   </TableCell>
@@ -213,8 +210,8 @@ export function TeamMemberTable({
           </Table>
         </div>
 
-        {/* Mobile Card List */}
-        <div className="divide-y divide-border md:hidden">
+        {/* Mobile & Tablet Card List */}
+        <div className="divide-y divide-border lg:hidden">
           {loading ? (
             <div className="px-4 py-12 text-center text-sm text-muted-foreground">
               Loading team members...
@@ -223,17 +220,14 @@ export function TeamMemberTable({
             <div className="flex flex-col items-center justify-center gap-1.5 px-4 py-12 text-center">
               <Users className="size-6 text-muted-foreground/60" />
               <p className="text-sm font-medium text-foreground">
-                No team members yet
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Tap &ldquo;Add Member&rdquo; to invite your first teammate.
+                {emptyMessage}
               </p>
             </div>
           ) : (
             members.map((member, index) => (
               <div key={member.id} className="flex flex-col gap-3 p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex min-w-0 items-center gap-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
                     <Avatar className="size-9 shrink-0 after:border-0">
                       {member.photo_url ? (
                         <AvatarImage
@@ -245,7 +239,7 @@ export function TeamMemberTable({
                         {getInitials(member.name)}
                       </AvatarFallback>
                     </Avatar>
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="truncate text-sm font-medium text-foreground">
                           {member.name}
@@ -271,7 +265,7 @@ export function TeamMemberTable({
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1">
+                  <div className="flex shrink-0 items-center gap-1">
                     <ActiveBadge isActive={member.is_active} />
                     <MemberActionsMenu
                       member={member}
@@ -280,8 +274,8 @@ export function TeamMemberTable({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pl-12 text-xs text-muted-foreground">
-                  <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground sm:pl-12">
+                  <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
                     <Mail className="size-3.5 shrink-0" />
                     <span className="truncate">{member.email}</span>
                   </span>
@@ -306,7 +300,6 @@ export function TeamMemberTable({
             setEditingMember(null);
           }
         }}
-        onSubmit={onEditSubmit}
       />
     </>
   );

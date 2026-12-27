@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { BrandLogo } from "@/components/brand-logo";
 import { PasswordInput } from "../_components/password-input";
 import { ThemeToggle } from "../_components/theme-toggle";
 import { AuthApi } from "@/lib/api/authApi";
@@ -36,7 +37,7 @@ export default function LoginPage() {
       mutationFn: (payload: any) => AuthApi.login(payload),
       onSuccess: async () => {
         toast.success("Logged in successfully", {
-        description: "Welcome back to your Kairo workspace.",
+        description: "Welcome back to your 3S Softech Ltd. workspace.",
       });
       await refeUserData(),
       router.push("/dashboard")
@@ -62,7 +63,7 @@ export default function LoginPage() {
     //   await AuthApi.login(payload);
     //   await refeUserData();
     //   toast.success("Logged in successfully", {
-    //     description: "Welcome back to your Kairo workspace.",
+    //     description: "Welcome back to your 3S Softech Ltd. workspace.",
     //   });
     //   router.replace("/dashboard");
     // } catch (err: unknown) {
@@ -79,20 +80,14 @@ export default function LoginPage() {
       {/* Subtle ambient background accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-72 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(79,70,229,0.10),transparent)] dark:bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(94,106,210,0.16),transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-72 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(253,203,10,0.18),transparent)] dark:bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(253,203,10,0.14),transparent)]"
       />
 
       <div className="relative z-10 w-full max-w-[420px]">
         {/* Top bar */}
         <div className="mb-4 flex items-center justify-between">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground"
-          >
-            <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
-              <CheckSquare className="size-4" aria-hidden="true" />
-            </span>
-            <span>Kairo</span>
+          <Link href="/" className="inline-flex items-center">
+            <BrandLogo size="sm" />
           </Link>
           <ThemeToggle />
         </div>
@@ -108,7 +103,7 @@ export default function LoginPage() {
                 Welcome back
               </CardTitle>
               <CardDescription className="text-[13px] leading-[18px] text-pretty">
-                Log in to your Kairo workspace to view team and personal tasks.
+                Log in to your 3S Softech Ltd. workspace to view team and personal tasks.
               </CardDescription>
             </div>
           </CardHeader>
@@ -150,7 +145,7 @@ export default function LoginPage() {
                     autoComplete="email"
                     required
                     disabled={isPending}
-                    placeholder="name@company.com"
+                    placeholder="name@3ssoftech.com"
                     className="h-10 rounded-lg border border-input bg-background py-2 pl-9 pr-3 text-sm transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
                   />
                 </div>

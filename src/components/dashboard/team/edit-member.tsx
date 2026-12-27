@@ -1,8 +1,8 @@
 "use client";
 
-import * as React from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Camera, Loader2, Save, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { AddMemberSchema } from "@/Schema/add-member.schema";
 import { Button } from "@/components/ui/button";
@@ -24,15 +24,9 @@ interface EditMemberProps {
   member: ApiTeamMember | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onSubmit?: (member: ApiTeamMember, payload: FormData) => void;
 }
 
-export function EditMember({
-  member,
-  open,
-  onOpenChange,
-  onSubmit,
-}: EditMemberProps) {
+export function EditMember({ member, open, onOpenChange }: EditMemberProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] w-full max-w-[calc(100%-2rem)] gap-0 overflow-y-auto rounded-xl border border-border bg-card p-0 shadow-xl sm:max-w-md">
@@ -51,7 +45,6 @@ export function EditMember({
               key={member.id}
               member={member}
               onClose={() => onOpenChange(false)}
-              onSubmit={onSubmit}
             />
           </div>
         ) : null}
@@ -63,18 +56,17 @@ export function EditMember({
 interface EditMemberFormProps {
   member: ApiTeamMember;
   onClose: () => void;
-  onSubmit?: (member: ApiTeamMember, payload: FormData) => void;
 }
 
-function EditMemberForm({ member, onClose, onSubmit }: EditMemberFormProps) {
-  const { user } = useAuth()
-  const [photoPreview, setPhotoPreview] = React.useState<string | null>(
+function EditMemberForm({ member, onClose }: EditMemberFormProps) {
+  const { user } = useAuth();
+  const [photoPreview, setPhotoPreview] = useState<string | null>(
     member.photo_url ?? null
   );
-  const fileInputRef = React.useRef<HTMLInputElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
 
-  React.useEffect(() => {
+  useEffect(() => {
     return () => {
       if (photoPreview && photoPreview.startsWith("blob:")) {
         URL.revokeObjectURL(photoPreview);
@@ -106,13 +98,13 @@ function EditMemberForm({ member, onClose, onSubmit }: EditMemberFormProps) {
 
   const { mutate: editMember, isPending } = useMutation({
     mutationFn: ({
-      managerId,
+      memberId,
       payload,
     }: {
-      managerId: string;
+      memberId: string;
       payload: FormData;
       memberName: string;
-    }) => DashboardApi.editMember(managerId, payload),
+    }) => DashboardApi.editMember(memberId, payload),
 
     onSuccess: async (_data, variables) => {
       toast.success("Member updated", {
@@ -129,8 +121,13 @@ function EditMemberForm({ member, onClose, onSubmit }: EditMemberFormProps) {
   });
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-
     event.preventDefault();
+
+    if (!user?.id) {
+      toast.error("User not authenticated");
+      return;
+    }
+
     const data = new FormData(event.currentTarget);
 
     const parsed = AddMemberSchema.safeParse({
@@ -161,17 +158,8 @@ function EditMemberForm({ member, onClose, onSubmit }: EditMemberFormProps) {
       formData.append("photo", photo);
     }
 
-    if (onSubmit) {
-      onSubmit(member, formData);
-      onClose();
-      return;
-    }
-    if (!user?.id) {
-      return;
-    }
-
     editMember({
-      managerId: user?.id,
+      memberId: String(member.id),
       payload: formData,
       memberName: parsed.data.name,
     });
@@ -265,7 +253,7 @@ function EditMemberForm({ member, onClose, onSubmit }: EditMemberFormProps) {
           defaultValue={member.email}
           required
           disabled={isPending}
-          placeholder="jordan@kairo.app"
+          placeholder="jordan@3ssoftech.com"
           className="h-9"
         />
       </div>

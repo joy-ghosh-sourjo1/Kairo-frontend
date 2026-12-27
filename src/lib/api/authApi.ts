@@ -7,7 +7,18 @@ export type UserRepoTp = {
     password: string,
 }
 
+export type UpdateProfilePayload = {
+  name: string;
+  phone_number?: string;
+  dept?: string;
+  designation?: string;
+};
 
+export type ChangePasswordPayload = {
+  current_password: string;
+  new_password: string;
+  confirm_password: string;
+};
 
 export const AuthApi = {
     login: async (payload: { email: string, password: string }) => {
@@ -21,5 +32,11 @@ export const AuthApi = {
     },
     logout: async () => {
         return await api.post("/api/v1/auth/logout").then(res => res.data);
-    }
+    },
+    updateProfile: async (payload: UpdateProfilePayload) => {
+        return await api.patch("/api/v1/auth/update-profile", payload).then(res => res.data);
+    },
+    changePassword: async (payload: ChangePasswordPayload) => {
+        return await api.patch("/api/v1/auth/change-password", payload).then(res => res.data);
+    },
 }

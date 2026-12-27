@@ -8,7 +8,6 @@ import {
   Home,
   ListChecks,
   LogOut,
-  Search,
   Settings,
   User,
   Users,
@@ -16,7 +15,6 @@ import {
 import { toast } from "sonner";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
@@ -27,7 +25,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { KairoLogo } from "@/components/kairo-logo";
+import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/app/auth/_components/theme-toggle";
 import { MemberAvatar } from "./status-badges";
 import { AuthApi } from "@/lib/api/authApi";
@@ -47,17 +45,17 @@ function getInitials(name?: string) {
 }
 
 const NAV_ITEMS = [
-  { href: "/dashboard", label: "Home", icon: Home },
-  { href: "/my-tasks", label: "My Tasks", icon: CheckSquare },
-  { href: "/team-members", label: "My Team Members", icon: Users },
-  { href: "/team-tasks", label: "My Team Tasks", icon: ListChecks },
+  { href: "/dashboard", label: "Home", mobileLabel: "Home", icon: Home },
+  { href: "/my-tasks", label: "My Tasks", mobileLabel: "My Tasks", icon: CheckSquare },
+  { href: "/team-tasks", label: "My Team Tasks", mobileLabel: "Team Tasks", icon: ListChecks },
+  { href: "/team-members", label: "My Team Members", mobileLabel: "Members", icon: Users },
 ];
 
 const PAGE_TITLES: Record<string, string> = {
   "/dashboard": "Home",
   "/my-tasks": "My Tasks",
-  "/team-members": "My Team Members",
   "/team-tasks": "My Team Tasks",
+  "/team-members": "My Team Members",
   "/profile": "Profile",
 };
 
@@ -65,7 +63,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, refeUserData } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
-  const pageTitle = PAGE_TITLES[pathname] ?? "Kairo";
+  const pageTitle = PAGE_TITLES[pathname] ?? "3S Softech Ltd.";
 
   async function handleLogout() {
     try {
@@ -78,13 +76,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }
   }
   return (
-    <div className="flex min-h-screen bg-background pb-16 text-foreground md:pb-0">
+    <div className="flex min-h-screen bg-background pb-20 text-foreground md:pb-0">
       {/* Desktop Left Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col justify-between border-r border-sidebar-border bg-sidebar p-4 md:flex">
+      <aside className="sticky top-0 hidden h-screen w-56 shrink-0 flex-col justify-between border-r border-sidebar-border bg-sidebar p-4 md:flex lg:w-60">
         <div className="flex flex-col gap-6">
           {/* Logo */}
-          <Link href="/dashboard" className="flex items-center px-2 py-1">
-            <KairoLogo size="sm" />
+          <Link href="/dashboard" className="flex items-center px-1 py-1">
+            <BrandLogo size="sm" />
           </Link>
 
           {/* Primary Navigation (Exact Order) */}
@@ -99,7 +97,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   className={cn(
                     "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
                     isActive
-                      ? "bg-primary/10 text-primary"
+                      ? "bg-[#FDCB0A]/20 text-foreground ring-1 ring-[#FDCB0A]/40 dark:bg-primary/15 dark:text-primary dark:ring-primary/30"
                       : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                   )}
                 >
@@ -116,7 +114,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="flex min-w-0 items-center gap-2">
             <span className="size-2 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-500" />
             <span className="truncate text-xs font-medium text-foreground">
-              Core Product
+              3S Softech Ltd.
             </span>
           </div>
           <Badge
@@ -131,30 +129,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Bar */}
-        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-border bg-card px-4 md:px-6">
+        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4 md:px-6">
           {/* Mobile Brand / Desktop Page Title */}
-          <div className="flex items-center gap-2">
-            <KairoLogo size="sm" showWordmark={false} className="md:hidden" />
-            <span className="text-base font-semibold tracking-tight md:text-lg">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <BrandLogo
+              size="sm"
+              showWordmark={false}
+              className="shrink-0 md:hidden"
+            />
+            <span className="truncate text-base font-semibold tracking-tight md:text-lg">
               {pageTitle}
             </span>
           </div>
 
-          <div className="flex items-center gap-2 md:gap-3">
-            {/* Search */}
-            <div className="relative hidden w-64 lg:block">
-              <Search
-                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-                aria-hidden="true"
-              />
-              <Input
-                type="search"
-                placeholder="Search tasks, people..."
-                aria-label="Search workspace"
-                className="h-9 rounded-lg border border-input bg-background pl-9 pr-3 text-[13px] focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
-              />
-            </div>
-
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 md:gap-3">
             <ThemeToggle />
 
             {/* Notifications */}
@@ -171,7 +159,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               className="relative rounded-lg text-muted-foreground hover:text-foreground"
             >
               <Bell className="size-4" aria-hidden="true" />
-              <span className="absolute right-2 top-2 size-2 rounded-full bg-primary" />
+              <span className="absolute right-2 top-2 size-2 rounded-full bg-[#FDCB0A] ring-2 ring-card" />
             </Button>
 
             {/* User Menu */}
@@ -253,9 +241,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile Bottom Tab Bar */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-30 grid h-16 grid-cols-4 border-t border-border bg-card md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 grid h-16 grid-cols-4 border-t border-border bg-card/95 backdrop-blur-xs md:hidden"
       >
-        {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+        {NAV_ITEMS.map(({ href, mobileLabel, icon: Icon }) => {
           const isActive = pathname === href;
           return (
             <Link
@@ -263,12 +251,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               href={href}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "flex flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium",
-                isActive ? "text-primary" : "text-muted-foreground"
+                "flex min-w-0 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium transition-colors",
+                isActive
+                  ? "text-foreground dark:text-primary"
+                  : "text-muted-foreground"
               )}
             >
-              <Icon className="size-4" aria-hidden="true" />
-              <span className="truncate">{label.replace("My ", "")}</span>
+              <Icon className="size-4 shrink-0" aria-hidden="true" />
+              <span className="max-w-full truncate">{mobileLabel}</span>
             </Link>
           );
         })}

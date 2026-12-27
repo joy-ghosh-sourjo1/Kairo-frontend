@@ -10,7 +10,12 @@ type User = {
   id: string;
   name: string;
   email: string;
-  photo_url: string
+  photo_url: string | null;
+  phone_number?: string | null;
+  dept?: string | null;
+  designation?: string | null;
+  is_active?: boolean;
+  created_at?: string;
 } | null;
 
 type AuthContextType = {

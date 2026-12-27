@@ -1,8 +1,8 @@
 "use client";
 
-import * as React from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Camera, Loader2, UserPlus, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { AddMemberSchema } from "@/Schema/add-member.schema";
 import { Button } from "@/components/ui/button";
@@ -25,13 +25,13 @@ interface AddMemberProps {
 }
 
 export function AddMember({ trigger }: AddMemberProps) {
-  const [open, setOpen] = React.useState(false);
-  const [photoPreview, setPhotoPreview] = React.useState<string | null>(null);
-  const formRef = React.useRef<HTMLFormElement>(null);
-  const fileInputRef = React.useRef<HTMLInputElement>(null);
+  const [open, setOpen] = useState(false);
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
 
-  React.useEffect(() => {
+  useEffect(() => {
     return () => {
       if (photoPreview) {
         URL.revokeObjectURL(photoPreview);
@@ -223,7 +223,7 @@ export function AddMember({ trigger }: AddMemberProps) {
                 type="email"
                 required
                 disabled={isPending}
-                placeholder="jordan@kairo.app"
+                placeholder="jordan@3ssoftech.com"
                 className="h-9"
               />
             </div>
@@ -242,7 +242,7 @@ export function AddMember({ trigger }: AddMemberProps) {
                   name="phone_number"
                   type="tel"
                   disabled={isPending}
-                  placeholder="+1 (555) 000-0000"
+                  placeholder="+88 01700000000"
                   className="h-9"
                 />
               </div>

@@ -1,221 +1,135 @@
 "use client";
 
-import { BellRing, Pencil, Plus, Trash2 } from "lucide-react";
-import { cn } from "cn";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { AddTask } from "@/components/dashboard/task/add-task";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  CURRENT_USER,
-  MY_TASKS,
-  type TaskScope,
-} from "@/components/dashboard/data";
-import {
-  MemberAvatar,
-  PriorityBadge,
-  StatusBadge,
-} from "@/components/dashboard/status-badges";
-import {
-  DeleteConfirmDialog,
-  ReminderDialog,
-  TaskSheet,
-} from "@/components/dashboard/task-actions";
+  TaskFiltersBar,
+  type FilterPriority,
+} from "@/components/dashboard/task/task-filters";
+import { TaskTable } from "@/components/dashboard/task/task-table";
+import { DashboardApi, type ApiMyTask } from "@/lib/api/dashboardApi";
+import { getErrorMessage } from "@/lib/apiClient";
+import { useAuth } from "@/lib/auth/authProvider";
 
-const MY_TASK_TABS: { value: "all" | TaskScope; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "assigned", label: "Assigned to Me" },
-  { value: "created", label: "Created by Me" },
+type MyTaskFilterStatus = "all" | "pending" | "completed" | "cancelled";
+
+const MY_TASK_STATUS_OPTIONS: { label: string; value: MyTaskFilterStatus }[] = [
+  { label: "All", value: "all" },
+  { label: "Pending", value: "pending" },
+  { label: "Completed", value: "completed" },
+  { label: "Cancelled", value: "cancelled" },
 ];
 
 export default function MyTasksPage() {
-  return (
-    <Tabs defaultValue="all" className="gap-4">
-      {/* Toolbar */}
-      <section
-        aria-label="Task views and actions"
-        className="flex flex-wrap items-center justify-between gap-4"
-      >
-        <TabsList className="h-9 rounded-lg border border-border bg-muted/60 p-1">
-          {MY_TASK_TABS.map((tab) => (
-            <TabsTrigger
-              key={tab.value}
-              value={tab.value}
-              className="rounded-md px-3.5 text-xs font-medium normal-case tracking-normal data-active:bg-card data-active:shadow-xs"
-            >
-              {tab.label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
+  const { user } = useAuth();
+  const currentUserId = user?.id;
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState<MyTaskFilterStatus>("all");
+  const [priorityFilter, setPriorityFilter] = useState<FilterPriority>("all");
 
-        <TaskSheet
-          trigger={
-            <Button className="h-9 gap-2 rounded-lg px-4 text-sm font-medium normal-case tracking-normal shadow-xs">
-              <Plus className="size-4" aria-hidden="true" />
-              Add Task
-            </Button>
-          }
-        />
-      </section>
+  const {
+    data: tasks = [],
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
+    queryKey: ["my-tasks"],
+    queryFn: async () => {
+      const response = await DashboardApi.myTasks();
+      return Array.isArray(response?.data)
+        ? (response.data as ApiMyTask[])
+        : [];
+    },
+  });
 
-      {/* Tasks Table */}
-      {MY_TASK_TABS.map((tab) => {
-        const rows =
-          tab.value === "all"
-            ? MY_TASKS
-            : MY_TASKS.filter((task) => task.taskScope === tab.value);
+  const errorMessage = isError
+    ? getErrorMessage(error, "Failed to load your tasks")
+    : null;
 
+  useEffect(() => {
+    if (isError) {
+      toast.error(getErrorMessage(error, "Failed to load your tasks"));
+    }
+  }, [isError, error]);
+
+  const filteredTasks = useMemo(() => {
+    let result = tasks;
+
+    if (statusFilter !== "all") {
+      result = result.filter((task) => task.status === statusFilter);
+    }
+
+    if (priorityFilter !== "all") {
+      result = result.filter((task) => task.priority === priorityFilter);
+    }
+
+    const q = search.trim().toLowerCase();
+    if (q) {
+      result = result.filter((task) => {
+        const displayAssigner =
+          currentUserId && task.assigner_id === currentUserId
+            ? "self"
+            : task.assigner_name.toLowerCase();
         return (
-          <TabsContent key={tab.value} value={tab.value}>
-            <Card className="rounded-xl border border-border bg-card py-0 shadow-none ring-0">
-              <Table>
-                <TableHeader className="bg-muted/50">
-                  <TableRow className="hover:bg-transparent">
-                    <TableHead className="h-11 w-16 px-4 text-xs font-medium normal-case tracking-normal">
-                      No.
-                    </TableHead>
-                    <TableHead className="h-11 px-4 text-xs font-medium normal-case tracking-normal">
-                      Title
-                    </TableHead>
-                    <TableHead className="h-11 max-w-xs px-4 text-xs font-medium normal-case tracking-normal">
-                      Description
-                    </TableHead>
-                    <TableHead className="h-11 w-44 px-4 text-xs font-medium normal-case tracking-normal">
-                      Assigned By
-                    </TableHead>
-                    <TableHead className="h-11 w-28 px-4 text-xs font-medium normal-case tracking-normal">
-                      Priority
-                    </TableHead>
-                    <TableHead className="h-11 w-32 px-4 text-xs font-medium normal-case tracking-normal">
-                      Due Date
-                    </TableHead>
-                    <TableHead className="h-11 w-32 px-4 text-xs font-medium normal-case tracking-normal">
-                      Status
-                    </TableHead>
-                    <TableHead className="h-11 w-32 px-4 text-right text-xs font-medium normal-case tracking-normal">
-                      Actions
-                    </TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {rows.map((task) => {
-                    const isMe = task.assignedBy.id === CURRENT_USER.id;
-                    return (
-                      <TableRow key={task.id}>
-                        <TableCell className="px-4 py-3.5 font-mono text-xs text-muted-foreground tabular-nums">
-                          {task.no}
-                        </TableCell>
-                        <TableCell className="px-4 py-3.5 font-medium text-foreground">
-                          {task.title}
-                        </TableCell>
-                        <TableCell className="px-4 py-3.5">
-                          <p className="max-w-[220px] truncate text-[13px] text-muted-foreground">
-                            {task.description}
-                          </p>
-                        </TableCell>
-                        <TableCell className="px-4 py-3.5">
-                          <div className="flex items-center gap-2">
-                            <MemberAvatar member={task.assignedBy} size="sm" />
-                            <span
-                              className={cn(
-                                "truncate text-[13px]",
-                                isMe
-                                  ? "text-muted-foreground"
-                                  : "text-foreground"
-                              )}
-                            >
-                              {isMe
-                                ? `${task.assignedBy.name} (Me)`
-                                : task.assignedBy.name}
-                            </span>
-                          </div>
-                        </TableCell>
-                        <TableCell className="px-4 py-3.5">
-                          <PriorityBadge priority={task.priority} />
-                        </TableCell>
-                        <TableCell
-                          className={cn(
-                            "px-4 py-3.5 text-[13px] tabular-nums",
-                            task.status === "Overdue"
-                              ? "text-red-700 dark:text-red-400"
-                              : task.status === "Done"
-                                ? "text-muted-foreground"
-                                : "text-foreground"
-                          )}
-                        >
-                          {task.dueDate}
-                        </TableCell>
-                        <TableCell className="px-4 py-3.5">
-                          <StatusBadge status={task.status} />
-                        </TableCell>
-                        <TableCell className="px-4 py-3.5 text-right">
-                          <div className="inline-flex items-center gap-1">
-                            <TaskSheet
-                              task={task}
-                              trigger={
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="icon-xs"
-                                  aria-label={`Edit ${task.title}`}
-                                  className="rounded-md text-muted-foreground hover:text-foreground"
-                                >
-                                  <Pencil className="size-4" aria-hidden="true" />
-                                </Button>
-                              }
-                            />
-                            <ReminderDialog
-                              taskTitle={task.title}
-                              trigger={
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="icon-xs"
-                                  aria-label={`Set reminder for ${task.title}`}
-                                  className="rounded-md text-muted-foreground hover:bg-primary/10 hover:text-primary"
-                                >
-                                  <BellRing
-                                    className="size-4"
-                                    aria-hidden="true"
-                                  />
-                                </Button>
-                              }
-                            />
-                            <DeleteConfirmDialog
-                              title="Delete task?"
-                              description={`Are you sure you want to delete "${task.title}"? This action cannot be undone.`}
-                              confirmLabel="Delete Task"
-                              toastMessage={`Deleted "${task.title}"`}
-                              trigger={
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="icon-xs"
-                                  aria-label={`Delete ${task.title}`}
-                                  className="rounded-md text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-                                >
-                                  <Trash2 className="size-4" aria-hidden="true" />
-                                </Button>
-                              }
-                            />
-                          </div>
-                        </TableCell>
-                      </TableRow>
-                    );
-                  })}
-                </TableBody>
-              </Table>
-            </Card>
-          </TabsContent>
+          task.title.toLowerCase().includes(q) ||
+          task.assigner_name.toLowerCase().includes(q) ||
+          displayAssigner.includes(q)
         );
-      })}
-    </Tabs>
+      });
+    }
+
+    return result;
+  }, [tasks, statusFilter, priorityFilter, search, currentUserId]);
+
+  const hasActiveFilters =
+    Boolean(search.trim()) ||
+    statusFilter !== "all" ||
+    priorityFilter !== "all";
+
+  return (
+    <div className="flex flex-col gap-6">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-xl font-semibold tracking-tight text-foreground md:text-2xl">
+            My Tasks ({tasks.length})
+          </h1>
+          <p className="text-[13px] text-muted-foreground">
+            Tasks assigned to you
+          </p>
+        </div>
+
+        <AddTask hideAssignee invalidateQueryKey={["my-tasks"]} />
+      </header>
+
+      <TaskFiltersBar
+        search={search}
+        onSearchChange={setSearch}
+        searchPlaceholder="Search by title or assigner..."
+        priority={priorityFilter}
+        onPriorityChange={setPriorityFilter}
+        status={statusFilter}
+        onStatusChange={setStatusFilter}
+        statusOptions={MY_TASK_STATUS_OPTIONS}
+      />
+
+      <TaskTable
+        tasks={filteredTasks}
+        mode="my"
+        currentUserId={currentUserId}
+        loading={isLoading}
+        error={errorMessage}
+        onRetry={() => {
+          void refetch();
+        }}
+        emptyMessage={
+          hasActiveFilters
+            ? "No tasks match your search or filter."
+            : "No tasks assigned to you yet"
+        }
+      />
+    </div>
   );
 }

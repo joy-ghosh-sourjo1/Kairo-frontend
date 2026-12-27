@@ -28,17 +28,47 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  ),
   title: {
-    default: "Kairo — Assign tasks. Track progress. Get things done.",
-    template: "%s | Kairo",
+    default: "3S Softech Ltd. — Task Management Product",
+    template: "%s | 3S Softech Ltd.",
   },
   description:
-    "Calm, structured task management for modern teams. Delegate priorities, track deadlines, and verify completion.",
+    "A focused, lightweight task management product by 3S Softech Ltd. Delegate priorities, track deadlines, and verify completion — taking technology forward.",
+  applicationName: "3S Softech Ltd. Task Management",
+  authors: [{ name: "3S Softech Ltd." }],
+  creator: "3S Softech Ltd.",
+  publisher: "3S Softech Ltd.",
   icons: {
     icon: [
       { url: "/favicon.ico" },
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/3s-icon.png", type: "image/png" },
     ],
+    apple: [{ url: "/3s-icon.png", type: "image/png" }],
+  },
+  openGraph: {
+    type: "website",
+    siteName: "3S Softech Ltd.",
+    title: "3S Softech Ltd. — Task Management Product",
+    description:
+      "A focused, lightweight task management product by 3S Softech Ltd. Delegate priorities, track deadlines, and verify completion.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "3S Softech Ltd. — Taking Technology Forward",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "3S Softech Ltd. — Task Management Product",
+    description:
+      "A focused task management product by 3S Softech Ltd. — Taking Technology Forward.",
+    images: ["/og-image.png"],
   },
 };
 

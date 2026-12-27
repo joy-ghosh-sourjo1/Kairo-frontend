@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "My Tasks",
-  description: "View and manage tasks assigned to you or created by you.",
+  description: "Manage your personal tasks, set reminders, and track progress.",
 };
 
-export default function MyTasksLayout({
+export default function MyTaskLayout({
   children,
 }: {
   children: React.ReactNode;

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, CheckSquare, Mail } from "lucide-react";
+import { ArrowLeft, Mail } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -37,12 +38,9 @@ export default function ForgotPasswordPage() {
       {/* Centered Auth Card */}
       <Card className="w-full max-w-md rounded-xl border border-border bg-card shadow-sm ring-0 [--card-spacing:--spacing(5)] sm:[--card-spacing:--spacing(8)]">
         <CardHeader className="flex flex-col items-center gap-2 text-center">
-          <div className="mb-1 flex items-center gap-2">
-            <div className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
-              <CheckSquare className="size-3.5" aria-hidden="true" />
-            </div>
-            <span className="text-sm font-medium text-foreground">Kairo</span>
-          </div>
+          <Link href="/" className="mb-1 inline-flex items-center">
+            <BrandLogo size="sm" />
+          </Link>
 
           <div className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
             <Mail className="size-5" aria-hidden="true" />
